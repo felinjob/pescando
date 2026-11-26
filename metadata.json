@@ -1,0 +1,6 @@
+{
+  "name": "Manual Definitivo de Pesca",
+  "description": "Curso aberto, gratuito e interativo de pesca esportiva brasileira em formato de infográfico editorial, com simuladores técnicos, prova final de 10 questões, painel de progresso e certificados automáticos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

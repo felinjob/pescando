@@ -1,0 +1,168 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidChapterId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 40 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function userExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isValidChecklist(steps) {
+      return steps is list
+        && steps.size() <= 10
+        && (steps.size() == 0 || (steps[0] is string && steps[0].size() <= 40));
+    }
+
+    // Validation Blueprints (Pillar 2)
+    function isValidStudentProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'studyMode', 'checklistSteps', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'studyMode', 'checklistSteps', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.studyMode is bool
+        && isValidChecklist(data.checklistSteps)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChapterProgress(data, userId, chapterId) {
+      return data.keys().hasAll(['userId', 'chapterId', 'completed', 'quizScore', 'quizTotal', 'quizCorrect', 'certificateCode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'chapterId', 'completed', 'quizScore', 'quizTotal', 'quizCorrect', 'certificateCode', 'createdAt', 'updatedAt'])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.chapterId is string && data.chapterId == chapterId && isValidChapterId(data.chapterId)
+        && data.completed is bool
+        && data.quizScore is number && data.quizScore >= 0 && data.quizScore <= 100
+        && data.quizTotal is int && data.quizTotal >= 1 && data.quizTotal <= 20
+        && data.quizCorrect is int && data.quizCorrect >= 0 && data.quizCorrect <= data.quizTotal
+        && data.certificateCode is string && data.certificateCode.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExamAttempt(data, userId) {
+      return data.keys().hasAll(['userId', 'score', 'total', 'percentage', 'passed', 'certificateCode', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'score', 'total', 'percentage', 'passed', 'certificateCode', 'createdAt'])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.score is int && data.score >= 0 && data.score <= 10
+        && data.total is int && data.total == 10
+        && data.percentage is int && data.percentage >= 0 && data.percentage <= 100
+        && data.passed is bool
+        && data.certificateCode is string && data.certificateCode.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    // Collection: /users/{userId}
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidStudentProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidStudentProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update display name or study mode
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'studyMode', 'updatedAt'])
+          ||
+          // Action: Update post-saltwater checklist
+          incoming().diff(existing()).affectedKeys().hasOnly(['checklistSteps', 'updatedAt'])
+          ||
+          // Action: Sync profile name and preferences together
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'studyMode', 'checklistSteps', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      // Subcollection: /users/{userId}/chapterProgress/{chapterId}
+      match /chapterProgress/{chapterId} {
+        allow get: if isValidId(userId) && isValidChapterId(chapterId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidChapterId(chapterId)
+          && isOwner(userId)
+          && isValidChapterProgress(incoming(), userId, chapterId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidChapterId(chapterId)
+          && isOwner(userId)
+          && isValidChapterProgress(incoming(), userId, chapterId)
+          && incoming().userId == existing().userId
+          && incoming().chapterId == existing().chapterId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userExists(userId)
+          && (
+            // Action: Update quiz score and chapter completion status
+            incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'quizScore', 'quizTotal', 'quizCorrect', 'certificateCode', 'updatedAt'])
+            ||
+            // Action: Mark chapter completed
+            incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'certificateCode', 'updatedAt'])
+          );
+
+        allow delete: if false;
+      }
+
+      // Subcollection: /users/{userId}/examAttempts/{attemptId} (append-only)
+      match /examAttempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(attemptId)
+          && isOwner(userId)
+          && isValidExamAttempt(incoming(), userId)
+          && incoming().createdAt == request.time
+          && userExists(userId);
+
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

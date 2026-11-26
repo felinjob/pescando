@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private learner profile storing identity, study mode preference, and post-saltwater maintenance checklist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "studyMode": {
+          "type": "boolean"
+        },
+        "checklistSteps": {
+          "type": "array",
+          "description": "Completed post-saltwater checklist step IDs (max 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "studyMode", "checklistSteps", "createdAt", "updatedAt"]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "Per-chapter reading completion, mini-quiz grade, and module certificate code.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "quizScore": {
+          "type": "number"
+        },
+        "quizTotal": {
+          "type": "integer"
+        },
+        "quizCorrect": {
+          "type": "integer"
+        },
+        "certificateCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "chapterId", "completed", "quizScore", "quizTotal", "quizCorrect", "certificateCode", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Immutable record of a 10-question final exam submission and master certificate unlock.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "percentage": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "certificateCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "score", "total", "percentage", "passed", "certificateCode", "createdAt"]
+    },
+    "StudioDraft": {
+      "title": "StudioDraft",
+      "description": "Editorial module draft produced by the Gemini multi-agent studio.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1200
+        },
+        "editorialBody": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 8000
+        },
+        "visualBrief": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "interactiveIdea": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "quizCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "topic", "title", "summary", "editorialBody", "visualBrief", "interactiveIdea", "quizCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile and preferences."
+    },
+    "/users/{userId}/chapterProgress/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterProgress" },
+      "description": "Student per-chapter completion and mini-quiz scores."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Immutable final exam attempt history."
+    },
+    "/users/{userId}/studioDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/StudioDraft" },
+      "description": "Saved multi-agent editorial drafts."
+    }
+  }
+}

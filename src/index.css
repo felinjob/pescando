@@ -1,0 +1,417 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FFFFFF;
+  --color-surface-soft: #F8F9FA;
+  --color-surface-hover: #F1F3F4;
+  --color-ink: #1F1F1F;
+  --color-ink-body: #202124;
+  --color-ink-muted: #5F6368;
+  --color-border: #DADCE0;
+  --color-border-subtle: #E8EAED;
+
+  --color-brand: #1A73E8;
+  --color-brand-hover: #1557B0;
+  --color-brand-tint: #E8F0FE;
+  --color-brand-dark: #174EA6;
+
+  --color-emerald: #188038;
+  --color-emerald-tint: #E6F4EA;
+  --color-danger: #C5221F;
+  --color-danger-tint: #FCE8E6;
+  --color-amber: #B06000;
+  --color-amber-tint: #FEF7E0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #1F1F1F;
+  }
+
+  html.dark {
+    background-color: #121921;
+    color: #EAECEF;
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1A73E8;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* ============================================================================
+   ELEGANT STANDARD EDITORIAL READING TYPOGRAPHY
+   Restored spacious, breathable line-height (1.72) for effortless long-form reading.
+   ============================================================================ */
+.editorial-prose {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: #202124;
+}
+
+.dark .editorial-prose {
+  color: #DCE3EA;
+}
+
+.editorial-prose p {
+  font-size: 1rem;
+  line-height: 1.74;
+  color: #202124;
+  margin-bottom: 1.2rem;
+}
+
+.dark .editorial-prose p {
+  color: #DCE3EA;
+}
+
+/* Subtle top-to-bottom ink depth */
+.editorial-prose-ink {
+  background: linear-gradient(180deg, #32363B 0%, #16181A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .editorial-prose-ink {
+  background: linear-gradient(180deg, #EDF2F7 0%, #CCD6E2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Keep inline clickable technical term triggers crisp even inside gradient-ink paragraphs */
+.glossary-term-trigger {
+  -webkit-text-fill-color: #174EA6;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+}
+
+.dark .glossary-term-trigger {
+  -webkit-text-fill-color: #8AB4F8;
+}
+
+.glossary-kbd-bubble {
+  animation: glossaryPopIn 130ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes glossaryPopIn {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-top: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.editorial-prose li {
+  font-size: 0.99rem;
+  line-height: 1.68;
+  color: #202124;
+  margin-bottom: 0.7rem;
+}
+
+.dark .editorial-prose li {
+  color: #DCE3EA;
+}
+
+.editorial-prose strong {
+  font-weight: 600;
+  color: #111315;
+}
+
+.dark .editorial-prose strong {
+  color: #F4F7FA;
+}
+
+.editorial-prose.prose-lg p,
+.editorial-prose.prose-lg li {
+  font-size: 1.125rem;
+  line-height: 1.78;
+}
+
+.editorial-prose.prose-sm p,
+.editorial-prose.prose-sm li {
+  font-size: 0.935rem;
+  line-height: 1.64;
+}
+
+/* Clean Google Material 3 + MOOC.fi card surface */
+.mooc-card {
+  border-radius: 1rem;
+  border: 1px solid #DADCE0;
+  background-color: #FFFFFF;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.dark .mooc-card {
+  border-color: #273443;
+  background-color: #18222C;
+}
+
+.mooc-card-interactive:hover {
+  border-color: #AECBFA;
+  box-shadow: 0 4px 16px rgba(26, 115, 232, 0.08);
+  transform: translateY(-2px);
+}
+
+.dark .mooc-card-interactive:hover {
+  border-color: #4A7BB8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================================================
+   COMPREHENSIVE DARK MODE LEGIBILITY GUARD (WCAG AA across ALL labs & views)
+   Ensures zero dark-on-dark fonts in any interactive lab, table, quiz, or modal,
+   while preserving bright museum paper inside .light-paper-surface & .certificate-print-sheet.
+   ============================================================================ */
+.dark :where(.text-\[\#1F1F1F\], .text-\[\#202124\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  color: #EDF2F7;
+}
+
+.dark :where(.text-\[\#3C4043\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  color: #D2DBE4;
+}
+
+.dark :where(.text-\[\#5F6368\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  color: #A8B6C4;
+}
+
+.dark :where(.text-\[\#174EA6\]):not(.light-paper-surface *):not(.certificate-print-sheet *):not(button.bg-white) {
+  color: #8AB4F8;
+}
+
+.dark :where(.text-\[\#13533A\], .text-\[\#188038\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  color: #7CD9A3;
+}
+
+.dark :where(.text-\[\#B06000\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  color: #F6C86E;
+}
+
+.dark :where(.text-\[\#C5221F\], .text-\[\#A50E0E\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  color: #F28B82;
+}
+
+.dark :where(.bg-\[\#F8F9FA\], .bg-\[\#FAFBFD\], .bg-\[\#F1F3F4\]):not(.light-paper-surface):not(.light-paper-surface *):not(.certificate-print-sheet):not(.certificate-print-sheet *) {
+  background-color: #1C2733;
+}
+
+.dark :where(.bg-white):not(.wc-plate-stage):not(.wc-plate-stage *):not(.light-paper-surface):not(.light-paper-surface *):not(.certificate-print-sheet):not(.certificate-print-sheet *):not(.hero-cta-primary) {
+  background-color: #18222C;
+}
+
+.dark :where(.bg-\[\#E8F0FE\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  background-color: #1C324B;
+}
+
+.dark :where(.bg-\[\#E6F4EA\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  background-color: #173326;
+}
+
+.dark :where(.bg-\[\#FCE8E6\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  background-color: #3A1D1F;
+}
+
+.dark :where(.bg-\[\#FEF7E0\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  background-color: #2E2514;
+}
+
+.dark :where(.border-\[\#E8EAED\], .border-\[\#DADCE0\], .border-\[\#F1F3F4\], .divide-\[\#E8EAED\] > * + *):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  border-color: #2B3948;
+}
+
+.dark :where(.border-\[\#AECBFA\], .border-\[\#C6DAF2\]):not(.light-paper-surface *):not(.certificate-print-sheet *) {
+  border-color: #345275;
+}
+
+/* ============================================================================
+   REFINED EDITORIAL WATERCOLOR SURFACES (Wet-on-Wet Restraint)
+   ============================================================================ */
+.wc-wash-curiosity {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(217, 179, 98, 0.44);
+  background-color: #FFFDF8;
+  background-image:
+    radial-gradient(ellipse 75% 70% at 8% 12%, rgba(244, 198, 98, 0.25) 0%, rgba(252, 232, 176, 0.11) 48%, transparent 78%),
+    radial-gradient(ellipse 55% 60% at 96% 94%, rgba(226, 179, 102, 0.14) 0%, transparent 72%);
+}
+
+.dark .wc-wash-curiosity {
+  border-color: rgba(217, 179, 98, 0.3);
+  background-color: #1F1E18;
+  background-image:
+    radial-gradient(ellipse 75% 70% at 8% 12%, rgba(224, 168, 58, 0.18) 0%, transparent 75%),
+    radial-gradient(ellipse 55% 60% at 96% 94%, rgba(190, 140, 62, 0.12) 0%, transparent 70%);
+}
+
+.wc-wash-summary {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(154, 196, 232, 0.52);
+  background-color: #FAFDFE;
+  background-image:
+    radial-gradient(ellipse 72% 68% at 6% 8%, rgba(114, 178, 235, 0.22) 0%, rgba(186, 224, 248, 0.1) 50%, transparent 78%),
+    radial-gradient(ellipse 60% 65% at 94% 92%, rgba(92, 184, 152, 0.15) 0%, transparent 72%);
+}
+
+.dark .wc-wash-summary {
+  border-color: rgba(102, 158, 212, 0.32);
+  background-color: #16212C;
+  background-image:
+    radial-gradient(ellipse 72% 68% at 6% 8%, rgba(56, 134, 214, 0.22) 0%, transparent 74%),
+    radial-gradient(ellipse 60% 65% at 94% 92%, rgba(52, 150, 118, 0.14) 0%, transparent 70%);
+}
+
+.wc-wash-review {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(184, 206, 222, 0.56);
+  background-color: #FCFDFE;
+  background-image:
+    radial-gradient(ellipse 64% 62% at 92% 10%, rgba(132, 188, 236, 0.17) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 58% at 10% 92%, rgba(176, 212, 196, 0.15) 0%, transparent 70%);
+}
+
+.dark .wc-wash-review {
+  border-color: rgba(96, 128, 156, 0.34);
+  background-color: #18222C;
+  background-image:
+    radial-gradient(ellipse 64% 62% at 92% 10%, rgba(64, 132, 204, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 58% at 10% 92%, rgba(54, 138, 112, 0.14) 0%, transparent 70%);
+}
+
+.wc-wash-diploma {
+  position: relative;
+  overflow: hidden;
+  background-color: #FDFCF9;
+  background-image:
+    radial-gradient(ellipse 58% 48% at 4% 4%, rgba(92, 166, 228, 0.22) 0%, rgba(164, 212, 240, 0.08) 54%, transparent 78%),
+    radial-gradient(ellipse 54% 48% at 96% 6%, rgba(84, 178, 146, 0.18) 0%, transparent 74%),
+    radial-gradient(ellipse 56% 48% at 94% 96%, rgba(232, 184, 94, 0.2) 0%, transparent 74%),
+    radial-gradient(ellipse 48% 44% at 8% 95%, rgba(114, 178, 235, 0.14) 0%, transparent 72%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.dark .wc-wash-diploma:not(.certificate-print-sheet):not(.light-paper-surface) {
+  background-color: #16212C;
+  background-image:
+    radial-gradient(ellipse 58% 48% at 4% 4%, rgba(56, 134, 214, 0.22) 0%, transparent 78%),
+    radial-gradient(ellipse 54% 48% at 96% 6%, rgba(52, 150, 118, 0.16) 0%, transparent 74%),
+    radial-gradient(ellipse 56% 48% at 94% 96%, rgba(217, 168, 72, 0.15) 0%, transparent 74%);
+}
+
+/* Warm museum matte for watercolor plates in Dark Mode so pure white paper never glares */
+.wc-plate-stage {
+  background-color: #FFFFFF;
+}
+
+.dark .wc-plate-stage {
+  background-color: #EFECE5;
+}
+
+.dark .wc-plate-stage img {
+  filter: brightness(0.96) contrast(1.03);
+}
+
+/* Subtle dashed MOOC.fi divider */
+.mooc-dashed-divider {
+  border-top: 1px dashed #B9D4C8;
+}
+
+.dark .mooc-dashed-divider {
+  border-top-color: #2E4D42;
+}
+
+/* Tactile stamp animation for Diploma rubber stamp press */
+@keyframes stampPressIn {
+  0% {
+    transform: scale(1.16) rotate(-7deg);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(0.97) rotate(-2.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+.stamp-press-anim {
+  animation: stampPressIn 240ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+/* Reduced motion preference for WCAG AA accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print stylesheet for Official Diploma & 1-Page Field Pocket Guide */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1F1F1F !important;
+  }
+
+  .certificate-print-sheet,
+  .pocket-guide-print-sheet {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

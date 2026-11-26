@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A73E8"/>
+      <stop offset="55%" stop-color="#1E6B9C"/>
+      <stop offset="100%" stop-color="#188038"/>
+    </linearGradient>
+    <radialGradient id="washGlow" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#E8F0FE" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1A73E8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#seaGrad)"/>
+  <rect width="512" height="512" rx="112" fill="url(#washGlow)"/>
+  <circle cx="256" cy="256" r="144" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.92"/>
+  <circle cx="256" cy="256" r="118" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 8" stroke-opacity="0.5"/>
+  <path d="M256 128L292 220L384 256L292 292L256 384L220 292L128 256L220 220L256 128Z" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M256 146L282 230L366 256L282 282L256 366L230 282L146 256L230 230L256 146Z" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="256,158 274,256 256,244 238,256" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="16" fill="#1A73E8" stroke="#FFFFFF" stroke-width="8"/>
+</svg>

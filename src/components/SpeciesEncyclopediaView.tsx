@@ -1,0 +1,409 @@
+import { useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Compass, Search, X } from 'lucide-react';
+import speciesData from '../data/species.json';
+import { SPECIES_PLATES } from '../data/speciesImages';
+import {
+  filterAndPaginateSpecies,
+  type SpeciesRecord,
+} from '../lib/speciesCatalog';
+import { BackToHomeBar, WatercolorDrops } from './WatercolorAccents';
+import type { AppView } from './TopNav';
+
+const ALL_SPECIES = speciesData as SpeciesRecord[];
+const BIOMES = ['Todas', 'Água Doce', 'Estuário & Costão', 'Oceânico'] as const;
+const PAGE_SIZE = 6;
+
+interface SpeciesEncyclopediaViewProps {
+  onNavigate: (view: AppView) => void;
+}
+
+function SpeciesPlateImage({
+  speciesId,
+  alt,
+  className = 'w-full h-full object-contain bg-white p-2',
+}: {
+  speciesId: string;
+  alt: string;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const src = SPECIES_PLATES[speciesId];
+
+  if (!src || failed) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center bg-[#F8F9FA] text-[#5F6368] p-4 text-center">
+        <Compass className="w-7 h-7 text-[#1A73E8] mb-2" aria-hidden="true" />
+        <span className="text-sm font-medium text-[#1F1F1F]">{alt}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}
+
+export function SpeciesEncyclopediaView({ onNavigate }: SpeciesEncyclopediaViewProps) {
+  const [biome, setBiome] = useState<string>('Todas');
+  const [query, setQuery] = useState<string>('');
+  const [letter, setLetter] = useState<string>('Todas');
+  const [page, setPage] = useState<number>(1);
+  const [selectedSpecies, setSelectedSpecies] = useState<SpeciesRecord | null>(null);
+
+  const catalog = useMemo(
+    () =>
+      filterAndPaginateSpecies(ALL_SPECIES, {
+        biome,
+        query,
+        letter,
+        page,
+        pageSize: PAGE_SIZE,
+      }),
+    [biome, query, letter, page]
+  );
+
+  const handleGoToPage = (nextPage: number) => {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="bg-white dark:bg-[#111921]">
+      {/* Calm MOOC.fi Sky-Blue Header Banner with subtle watercolor droplets */}
+      <header className="relative overflow-hidden bg-[#DCE9F8] dark:bg-[#162332] border-b border-[#C6DAF2] dark:border-[#24374D]">
+        <WatercolorDrops tone="cerulean" position="top-right" />
+        <WatercolorDrops tone="seafoam" position="bottom-left" />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-11 text-center space-y-2.5">
+          <p className="text-xs font-semibold text-[#174EA6] dark:text-[#8AB4F8]">
+            Almanaque em Aquarela · Ordem Alfabética A a Z
+          </p>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1F1F1F] dark:text-[#EAECEF] tracking-tight">
+            Guia Ilustrado de Espécies Brasileiras
+          </h1>
+          <p className="text-sm sm:text-base text-[#3C4043] dark:text-[#CBD5DF] max-w-2xl mx-auto leading-[1.52]">
+            Página de consulta independente reunindo {ALL_SPECIES.length} espécies brasileiras de água doce, estuários, costões e alto-mar em aquarela naturalista, com equipamento sugerido e status legal.
+          </p>
+        </div>
+      </header>
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-7">
+        {/* Google Material 3 Filter & Search Card with subtle watercolor wash */}
+        <section
+          aria-label="Filtros do Guia de Espécies"
+          className="mooc-card wc-wash-review p-4 sm:p-5 space-y-4"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {BIOMES.map((b) => {
+                const active = biome === b;
+                return (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => {
+                      setBiome(b);
+                      setLetter('Todas');
+                      setPage(1);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
+                        : 'bg-white text-[#3C4043] border-[#DADCE0] hover:bg-[#F8F9FA]'
+                    }`}
+                  >
+                    {b}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full lg:w-72">
+              <Search
+                className="w-4 h-4 text-[#5F6368] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setLetter('Todas');
+                  setPage(1);
+                }}
+                placeholder="Buscar espécie, nome científico ou isca..."
+                aria-label="Buscar espécie no guia"
+                className="w-full pl-9 pr-4 py-1.5 rounded-full text-xs sm:text-sm bg-[#F8F9FA] border border-[#DADCE0] text-[#1F1F1F] focus:outline-none focus:border-[#1A73E8] focus:bg-white"
+              />
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-[#F1F3F4] flex flex-wrap items-center gap-1">
+            <span className="text-xs text-[#5F6368] mr-1.5">A a Z:</span>
+            <button
+              type="button"
+              onClick={() => {
+                setLetter('Todas');
+                setPage(1);
+              }}
+              className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                letter === 'Todas'
+                  ? 'bg-[#E8F0FE] text-[#174EA6] border-[#AECBFA]'
+                  : 'bg-white text-[#5F6368] border-[#DADCE0] hover:bg-[#F8F9FA]'
+              }`}
+            >
+              Todas
+            </button>
+            {catalog.availableLetters.map((ltr) => (
+              <button
+                key={ltr}
+                type="button"
+                onClick={() => {
+                  setLetter(ltr);
+                  setPage(1);
+                }}
+                className={`min-w-[28px] h-7 px-2 rounded-full text-xs font-medium border transition-colors ${
+                  letter === ltr
+                    ? 'bg-[#E8F0FE] text-[#174EA6] border-[#AECBFA]'
+                    : 'bg-white text-[#5F6368] border-[#DADCE0] hover:bg-[#F8F9FA]'
+                }`}
+              >
+                {ltr}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Results Meta */}
+        <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#5F6368]">
+          <span>
+            Exibindo <strong className="text-[#1F1F1F]">{catalog.items.length}</strong> de{' '}
+            <strong className="text-[#1F1F1F]">{catalog.totalItems}</strong> espécies · Ordem alfabética
+          </span>
+          <span className="tabular-nums">
+            Página {catalog.page} de {catalog.totalPages}
+          </span>
+        </div>
+
+        {/* Illustrated Species Grid */}
+        {catalog.items.length === 0 ? (
+          <div className="mooc-card p-10 text-center space-y-3 bg-[#F8F9FA]">
+            <p className="text-base font-semibold text-[#1F1F1F]">
+              Nenhuma espécie encontrada para este filtro.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setBiome('Todas');
+                setQuery('');
+                setLetter('Todas');
+                setPage(1);
+              }}
+              className="px-4 py-1.5 rounded-full text-xs font-medium text-white bg-[#1A73E8] hover:bg-[#1557B0] transition-colors"
+            >
+              Limpar filtros
+            </button>
+          </div>
+        ) : (
+          <section
+            aria-label="Fichas ilustradas de espécies"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            {catalog.items.map((sp) => (
+              <article
+                key={sp.id}
+                className="mooc-card mooc-card-interactive flex flex-col overflow-hidden group"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedSpecies(sp)}
+                  className="text-left focus:outline-none"
+                  aria-label={`Abrir ficha completa de ${sp.commonName}`}
+                >
+                  <div className="aspect-[16/10] w-full wc-plate-stage border-b border-[#E8EAED] dark:border-[#273443] overflow-hidden">
+                    <SpeciesPlateImage
+                      speciesId={sp.id}
+                      alt={`Ilustração em aquarela: ${sp.commonName} (${sp.scientificName})`}
+                      className="w-full h-full object-contain bg-white p-2.5 group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </div>
+                </button>
+
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-2 text-[11px]">
+                      <span className="font-semibold text-[#188038]">{sp.biome}</span>
+                      <span className="font-mono text-[#5F6368] tabular-nums">
+                        Vara {sp.rodPowerLb[0]} a {sp.rodPowerLb[1]} lb
+                      </span>
+                    </div>
+
+                    <div>
+                      <h2 className="text-lg font-bold text-[#1F1F1F] leading-snug">
+                        {sp.commonName}
+                      </h2>
+                      <p className="italic text-xs text-[#5F6368]">
+                        {sp.scientificName} · {sp.weightRange}
+                      </p>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-[#3C4043] leading-[1.5] pt-1 line-clamp-3">
+                      {sp.diagnosticTip}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#F1F3F4] flex items-center justify-between gap-2">
+                    <span className="text-xs text-[#5F6368] truncate">{sp.primaryLures}</span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSpecies(sp)}
+                      className="text-xs font-medium text-[#1A73E8] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      Ver ficha
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {/* Pagination */}
+        {catalog.totalPages > 1 && (
+          <nav
+            aria-label="Paginação do Guia de Espécies"
+            className="pt-4 flex flex-wrap items-center justify-center gap-1.5"
+          >
+            <button
+              type="button"
+              disabled={catalog.page <= 1}
+              onClick={() => handleGoToPage(catalog.page - 1)}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1 border border-[#DADCE0] bg-white text-[#1F1F1F] hover:bg-[#F8F9FA] disabled:opacity-40 transition-colors"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Anterior</span>
+            </button>
+
+            {Array.from({ length: catalog.totalPages }, (_, i) => i + 1).map((pageNum) => {
+              const isCurrent = pageNum === catalog.page;
+              return (
+                <button
+                  key={pageNum}
+                  type="button"
+                  aria-current={isCurrent ? 'page' : undefined}
+                  aria-label={`Ir para página ${pageNum}`}
+                  onClick={() => handleGoToPage(pageNum)}
+                  className={`w-8 h-8 rounded-full text-xs font-medium border transition-colors tabular-nums ${
+                    isCurrent
+                      ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
+                      : 'bg-white text-[#1F1F1F] border-[#DADCE0] hover:bg-[#F8F9FA]'
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              disabled={catalog.page >= catalog.totalPages}
+              onClick={() => handleGoToPage(catalog.page + 1)}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1 border border-[#DADCE0] dark:border-[#2E3C4C] bg-white dark:bg-[#18222C] text-[#1F1F1F] dark:text-[#EAECEF] hover:bg-[#F8F9FA] disabled:opacity-40 transition-colors"
+            >
+              <span>Próxima</span>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </nav>
+        )}
+
+        <BackToHomeBar
+          onBackHome={() => onNavigate('home')}
+          contextNote={`${ALL_SPECIES.length} espécies ilustradas em aquarela · consulta aberta`}
+        />
+      </div>
+
+      {/* Species Detail Dialog */}
+      {selectedSpecies && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="species-modal-title"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          onClick={() => setSelectedSpecies(null)}
+        >
+          <div
+            className="bg-white rounded-2xl border border-[#DADCE0] shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 bg-white border-b border-[#E8EAED] px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium text-[#188038]">
+                  {selectedSpecies.biome} · Vara {selectedSpecies.rodPowerLb[0]} a{' '}
+                  {selectedSpecies.rodPowerLb[1]} lb
+                </p>
+                <h2 id="species-modal-title" className="text-xl font-bold text-[#1F1F1F]">
+                  {selectedSpecies.commonName}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedSpecies(null)}
+                aria-label="Fechar ficha da espécie"
+                className="w-9 h-9 rounded-full inline-flex items-center justify-center bg-[#F1F3F4] hover:bg-[#E8EAED] text-[#3C4043] transition-colors shrink-0"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="aspect-[16/9] w-full wc-plate-stage border-b border-[#E8EAED] dark:border-[#273443] overflow-hidden">
+              <SpeciesPlateImage
+                speciesId={selectedSpecies.id}
+                alt={`Ilustração em aquarela: ${selectedSpecies.commonName}`}
+                className="w-full h-full object-contain bg-white p-4"
+              />
+            </div>
+
+            <div className="p-5 sm:p-7 space-y-5 bg-white">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F1F3F4] pb-3">
+                <span className="italic text-sm text-[#5F6368]">
+                  {selectedSpecies.scientificName}
+                </span>
+                <span className="font-mono text-xs font-semibold text-[#1A73E8] tabular-nums">
+                  Porte típico: {selectedSpecies.weightRange}
+                </span>
+              </div>
+
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm leading-[1.52]">
+                <div className="space-y-1">
+                  <dt className="text-xs font-semibold text-[#188038]">Onde encontrar (Habitat)</dt>
+                  <dd className="text-[#202124]">{selectedSpecies.habitat}</dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="text-xs font-semibold text-[#188038]">Iscas e Apresentações</dt>
+                  <dd className="text-[#202124]">{selectedSpecies.primaryLures}</dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="text-xs font-semibold text-[#1A73E8]">Identificação e Técnica</dt>
+                  <dd className="text-[#202124]">{selectedSpecies.diagnosticTip}</dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="text-xs font-semibold text-[#C5221F]">Biologia e Legislação 2026</dt>
+                  <dd className="text-[#202124]">{selectedSpecies.biologyAndLaw}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
