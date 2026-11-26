@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { CloudSun, Compass, Waves } from 'lucide-react';
+import { CloudSun, Compass, Radio, Waves } from 'lucide-react';
 import { EditorialPlate, type PlateInteractiveItem } from '../EditorialPlate';
 import { LabTabs } from './LabTabs';
 import waterReadingPlate from '../../assets/images/art_lab_water_reading_1795689335213.jpg';
+import { BOAT_ELECTRONICS_DATA, WATER_ZONES } from '../../data/courseContent';
 import {
   evaluateWaterConditions,
   type EnvironmentKind,
@@ -10,12 +11,14 @@ import {
   type WeatherTrendKind,
 } from '../../lib/weatherTideAdvisor';
 
-type WeatherTab = 'plate' | 'simulator' | 'tides';
+type WeatherTab = 'plate' | 'simulator' | 'tides' | 'column' | 'electronics';
 
 const WEATHER_TABS: { id: WeatherTab; label: string }[] = [
   { id: 'plate', label: '1. Leitura de Água' },
   { id: 'simulator', label: '2. Simulador de Maré' },
   { id: 'tides', label: '3. Lua e Tábua' },
+  { id: 'column', label: '4. Coluna e Termoclina' },
+  { id: 'electronics', label: '5. VHF, CHIRP e Aves' },
 ];
 
 const WATER_READING_HOTSPOTS: PlateInteractiveItem[] = [
@@ -98,6 +101,13 @@ export function WeatherAndWaterLab() {
   const [env, setEnv] = useState<EnvironmentKind>('praia');
   const [tide, setTide] = useState<TideMoonKind>('sizigia-enchente');
   const [weather, setWeather] = useState<WeatherTrendKind>('pre-frente');
+  const [activeZoneId, setActiveZoneId] = useState<string>(WATER_ZONES[0].id);
+  const [activeElecId, setActiveElecId] = useState<string>(BOAT_ELECTRONICS_DATA[0].id);
+
+  const activeZone =
+    WATER_ZONES.find((z) => z.id === activeZoneId) ?? WATER_ZONES[0];
+  const activeElec =
+    BOAT_ELECTRONICS_DATA.find((e) => e.id === activeElecId) ?? BOAT_ELECTRONICS_DATA[0];
 
   const advice = useMemo(
     () => evaluateWaterConditions(env, tide, weather),
@@ -293,6 +303,81 @@ export function WeatherAndWaterLab() {
                 <p className="text-xs sm:text-sm text-[#3C4043] leading-[1.5]">{card.detail}</p>
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {activeTab === 'column' && (
+        <section className="mooc-card p-4 sm:p-5 space-y-4">
+          <div className="border-b border-[#E8EAED] pb-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#1A73E8]">
+              Estratificação Térmica e Ressurgência
+            </p>
+            <h3 className="text-lg sm:text-xl font-semibold text-[#1F1F1F] mt-1">
+              Os 4 Andares da Coluna d’Água (0 a &gt;200 m)
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {WATER_ZONES.map((z) => (
+              <button
+                key={z.id}
+                type="button"
+                onClick={() => setActiveZoneId(z.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  activeZoneId === z.id
+                    ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
+                    : 'bg-white text-[#3C4043] border-[#DADCE0] hover:border-[#1A73E8]'
+                }`}
+              >
+                {z.name}
+              </button>
+            ))}
+          </div>
+          <div className="p-4 rounded-xl bg-[#F8F9FA] border border-[#E8EAED] space-y-2 text-xs sm:text-sm text-[#3C4043] leading-relaxed">
+            <h4 className="font-semibold text-[#1F1F1F]">{activeZone.name}</h4>
+            <p><strong>Luz & Física:</strong> {activeZone.lightNote}</p>
+            <p><strong>Alvos Típicos:</strong> {activeZone.species}</p>
+            <p><strong>Estratégia:</strong> {activeZone.tactic}</p>
+          </div>
+        </section>
+      )}
+
+      {activeTab === 'electronics' && (
+        <section className="mooc-card p-4 sm:p-5 space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-[#E8EAED] pb-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#174EA6]">
+                Eletrônica Naval & Segurança Marítima
+              </p>
+              <h3 className="text-lg sm:text-xl font-semibold text-[#1F1F1F] mt-1">
+                Rádio VHF (Tabela U), Sonar CHIRP e Radar Bird Mode
+              </h3>
+            </div>
+            <Radio className="w-5 h-5 text-[#174EA6] shrink-0" aria-hidden="true" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {BOAT_ELECTRONICS_DATA.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveElecId(item.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  activeElecId === item.id
+                    ? 'bg-[#174EA6] text-white border-[#174EA6]'
+                    : 'bg-white text-[#3C4043] border-[#DADCE0] hover:border-[#174EA6]'
+                }`}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
+          <div className="p-4 rounded-xl bg-[#F8F9FA] border border-[#E8EAED] space-y-2">
+            <p className="text-xs font-semibold text-[#1A73E8]">{activeElec.subtitle}</p>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#3C4043] leading-relaxed list-disc pl-4">
+              {activeElec.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

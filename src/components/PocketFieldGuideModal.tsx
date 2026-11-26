@@ -26,11 +26,12 @@ const POCKET_KNOTS = [
 ];
 
 const QUICK_LAW_ROWS = [
-  { species: 'Dourado (rio)', rule: 'Proibido abate em MS (até 03/2027) e Transporte Zero MT (até 2029).' },
-  { species: 'Robalo-Flecha / Peva', rule: 'Defeso RJ/SP/SC fim de ano; devolva fêmeas matrizes acima de 65 cm.' },
-  { species: 'Garoupa-Verdadeira', rule: 'Defeso 01/nov a 28/fev (SE/S). Janela obrigatória (slot): 47 a 73 cm.' },
-  { species: 'Marlin-Branco / Tarpon', rule: 'Pesque-e-solte obrigatório em todo o litoral brasileiro.' },
-  { species: 'Piracema (rios interiores)', rule: 'Em geral 01/nov a 28/fev (consulte portaria estadual antes de sair).' },
+  { species: 'Pargo-Verdadeiro vs. Rosa', rule: 'Lutjanus purpureus (anal pontuda) = PROIBIDO 2026; Pagrus pagrus (anal redonda) = LIBERADO SE/S.' },
+  { species: 'Tambaqui (Port. 1.748/2026)', rule: 'Captura selvagem PROIBIDA na natureza desde 24/11/2026 (liberado em pesqueiros licenciados).' },
+  { species: 'Sirigado e Badejo-Amarelo', rule: '100% Pesque-e-Solte amador o ano todo (Port. 59-C/2018) + defeso total 01/ago a 30/set.' },
+  { species: 'Mero, Miragaia e Peroá', rule: 'Captura ZERO (espécies ameaçadas CR/EN nas Portarias MMA 1.666 e 1.667/2026).' },
+  { species: 'Marlins, Sailfish e Tarpon', rule: 'Retenção/venda proibida (IN SEAP 12/2005 nos bicos; C&R integral no Tarpon).' },
+  { species: 'Robalos (Flecha vs. Peva)', rule: 'Flecha (6 raios moles) mín. 50 cm; Peva (7 raios) mín. 35 cm RJ / 30 cm fed. Defeso ES mai–jun; RJ/SP/PR nov–dez.' },
 ];
 
 export function PocketFieldGuideModal({ open, onClose }: PocketFieldGuideModalProps) {
@@ -125,12 +126,12 @@ export function PocketFieldGuideModal({ open, onClose }: PocketFieldGuideModalPr
 
             <div className="rounded-xl bg-white/90 dark:bg-[#141D26]/90 border border-[#E2E8F0] dark:border-[#273443] p-3.5 space-y-1.5">
               <h3 className="text-xs font-bold uppercase tracking-wide text-[#B06000] dark:text-[#F6C86E]">
-                3. Pesque-e-Solte Seguro
+                3. Pesque-e-Solte Científico (Regra dos 10s)
               </h3>
               <ul className="text-[11px] text-[#3C4043] dark:text-[#C4CFD9] space-y-1 list-disc pl-4 leading-[1.45]">
-                <li>Isca natural: use <strong>Circle Hook Inline (0°)</strong> e recolha firme, sem tranco.</li>
-                <li>Peixe de fundo (&gt;20 m): devolva com <strong>descompressor</strong> em vez de furar.</li>
-                <li>Mãos molhadas, apoio horizontal na barriga e menos de 60 segundos fora da água.</li>
+                <li>Isca natural: use <strong>Circle Hook Inline (0°)</strong> (nunca Offset 15°) e recolha sem tranco.</li>
+                <li>Peixe de fundo (&gt;20 m): devolva com <strong>descompressor</strong> (Lei de Boyle), sem furar.</li>
+                <li>Mãos molhadas na horizontal e <strong>máximo de 10 segundos fora da água</strong> (prenda o fôlego!).</li>
               </ul>
             </div>
           </section>
@@ -138,7 +139,7 @@ export function PocketFieldGuideModal({ open, onClose }: PocketFieldGuideModalPr
           {/* 2026 Quick Legal Table */}
           <section className="relative space-y-2">
             <h3 className="text-xs font-bold uppercase tracking-wide text-[#C5221F] dark:text-[#F28B82]">
-              4. Consulta Rápida de Defeso e Regras 2026/2027
+              4. Consulta Rápida da Legislação 2026 e Adriça de Boreste
             </h3>
             <div className="rounded-xl bg-white/90 dark:bg-[#141D26]/90 border border-[#E2E8F0] dark:border-[#273443] divide-y divide-[#EEF2F6] dark:divide-[#243242]">
               {QUICK_LAW_ROWS.map((row) => (
@@ -147,12 +148,18 @@ export function PocketFieldGuideModal({ open, onClose }: PocketFieldGuideModalPr
                   <span className="text-[#3C4043] dark:text-[#C4CFD9] sm:text-right">{row.rule}</span>
                 </div>
               ))}
+              <div className="px-3.5 py-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-[11px] bg-[#F8F9FA]/80 dark:bg-[#18222C]">
+                <span className="font-semibold text-[#174EA6] dark:text-[#8AB4F8] shrink-0">Bandeiras Boreste (Topo → Base)</span>
+                <span className="text-[#3C4043] dark:text-[#C4CFD9] sm:text-right font-mono text-[10px]">
+                  #1 M-Azul · #2 M-Branco · #3 Sailfish · #4 Dourado · #5 Wahoo · #6 Atum · #7 Tubarão
+                </span>
+              </div>
             </div>
           </section>
 
           <footer className="relative pt-2 flex items-center justify-between text-[10px] font-mono text-[#5F6368] dark:text-[#9AA7B5]">
-            <span>Licença federal obrigatória (Pesca Amadora · Gov.br)</span>
-            <span>Aprendendo a Pescar · darkmode.id</span>
+            <span>Licença Gov.br (Desemb. R$ 20 / Emb. R$ 60) · VHF Canal 16 (Modo U)</span>
+            <span>Aprendendo a Pescar · Tratado das Águas</span>
           </footer>
         </div>
       </div>

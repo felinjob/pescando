@@ -15,8 +15,8 @@ export interface ChapterProgressRecord {
 
 export interface ExamAttemptRecord {
   id: string;
-  score: number; // 0..10
-  total: number; // 10
+  score: number; // 0..15
+  total: number; // 15 (legacy 10 supported)
   percentage: number; // 0..100
   passed: boolean;
   certificateCode: string;
@@ -39,8 +39,9 @@ export interface QuizGradeResult {
   passed: boolean;
 }
 
-export const MODULE_PASS_THRESHOLD_PCT = 67; // 2 of 3 questions
-export const FINAL_EXAM_PASS_SCORE = 7; // 7 of 10 questions (70%)
+export const MODULE_PASS_THRESHOLD_PCT = 67; // 3 of 4 questions (75% >= 67%) or 2 of 3 (67%)
+export const FINAL_EXAM_PASS_PCT = 80; // 80% mastery required by Tratado das Águas
+export const FINAL_EXAM_PASS_SCORE = 12; // 12 of 15 questions (80%)
 
 export function gradeQuiz(
   questions: QuizQuestion[],
@@ -70,10 +71,14 @@ export function gradeFinalExam(
   questions: QuizQuestion[],
   selectedAnswers: Record<string, number>
 ): QuizGradeResult {
-  const result = gradeQuiz(questions, selectedAnswers, 70);
+  const result = gradeQuiz(questions, selectedAnswers, FINAL_EXAM_PASS_PCT);
+  const requiredCorrect =
+    questions.length === 15
+      ? FINAL_EXAM_PASS_SCORE
+      : Math.ceil((questions.length * FINAL_EXAM_PASS_PCT) / 100);
   return {
     ...result,
-    passed: result.correct >= FINAL_EXAM_PASS_SCORE,
+    passed: result.total > 0 && result.correct >= requiredCorrect,
   };
 }
 
@@ -81,10 +86,11 @@ export function gradeFinalExam(
  * Deterministic archival verification code matching firestore-blueprint <= 40 chars.
  */
 export function generateCertificateCode(scope: string, studentSeed: string): string {
-  const cleanScope = scope
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, '')
-    .slice(0, 8) || 'MOD';
+  const cleanScope =
+    scope
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
+      .slice(0, 8) || 'MOD';
   const input = `${cleanScope}:${studentSeed.trim().toLowerCase() || 'visitante'}:2026`;
   let hash = 2166136261;
   for (let i = 0; i < input.length; i += 1) {
@@ -101,6 +107,7 @@ export interface CourseSummaryStats {
   completionPct: number;
   averageModuleQuizPct: number;
   bestFinalExamScore: number | null;
+  bestFinalExamTotal: number;
   finalExamPassed: boolean;
   allChaptersCompleted: boolean;
   diplomaReadyForAuthUser: boolean;
@@ -118,7 +125,7 @@ export interface DiplomaEligibilityInput {
 
 /**
  * Strict course diploma gate: ONLY unlocked when signed in with Google,
- * all chapters are completed, and the Final Exam has been passed (>= 7/10).
+ * all 9 chapters are completed, and the Final Exam has been passed (>= 12/15, 80%).
  */
 export function isCourseDiplomaUnlocked(input: DiplomaEligibilityInput): boolean {
   return (
@@ -150,10 +157,19 @@ export function computeCourseSummary(
     }
   }
 
-  const bestFinalExamScore =
-    examAttempts.length > 0
-      ? Math.max(...examAttempts.map((attempt) => attempt.score))
-      : null;
+  let bestAttempt: ExamAttemptRecord | null = null;
+  for (const attempt of examAttempts) {
+    if (
+      !bestAttempt ||
+      attempt.percentage > bestAttempt.percentage ||
+      (attempt.percentage === bestAttempt.percentage && attempt.score > bestAttempt.score)
+    ) {
+      bestAttempt = attempt;
+    }
+  }
+
+  const bestFinalExamScore = bestAttempt ? bestAttempt.score : null;
+  const bestFinalExamTotal = bestAttempt ? bestAttempt.total : 15;
 
   const finalExamPassed = examAttempts.some((attempt) => attempt.passed);
   const allChaptersCompleted = totalChapters > 0 && completedChapters >= totalChapters;
@@ -168,6 +184,7 @@ export function computeCourseSummary(
     completionPct,
     averageModuleQuizPct,
     bestFinalExamScore,
+    bestFinalExamTotal,
     finalExamPassed,
     allChaptersCompleted,
     diplomaReadyForAuthUser,
@@ -180,7 +197,11 @@ export function computeCourseSummary(
 /**
  * Sanitizes string values to guarantee adherence to firebase-blueprint.json maxLength limits.
  */
-export function sanitizeBlueprintString(value: string, maxLength: number, fallback = 'Aluno'): string {
+export function sanitizeBlueprintString(
+  value: string,
+  maxLength: number,
+  fallback = 'Aluno'
+): string {
   const trimmed = value.trim();
   if (!trimmed) return fallback.slice(0, maxLength);
   return trimmed.slice(0, maxLength);

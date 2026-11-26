@@ -5,13 +5,16 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
+  HelpCircle,
   Info,
   Lightbulb,
   ListChecks,
   Lock,
   LogIn,
   RotateCcw,
+  Scale,
   Sparkles,
   XCircle,
 } from 'lucide-react';
@@ -27,14 +30,17 @@ import {
   WatercolorDrops,
   type WatercolorDropVariant,
 } from './WatercolorAccents';
+import { EditorialChart } from './EditorialCharts';
 import { RichGlossaryText } from './RichGlossaryText';
-import { BeginnerKitAndRecordsLab } from './interactive/BeginnerKitAndRecordsLab';
-import { RodAnatomyLab } from './interactive/RodAnatomyLab';
+import { FishBiologyLab } from './interactive/FishBiologyLab';
 import { WeatherAndWaterLab } from './interactive/WeatherAndWaterLab';
+import { RodAnatomyLab } from './interactive/RodAnatomyLab';
+import { LinesAndKnotsLab } from './interactive/LinesAndKnotsLab';
+import { LuresAndHooksetLab } from './interactive/LuresAndHooksetLab';
+import { BrazilianArenasLab } from './interactive/BrazilianArenasLab';
 import { OceanTacticsLab } from './interactive/OceanTacticsLab';
 import { ConservationLab } from './interactive/ConservationLab';
-import { IgfaAndLawLab } from './interactive/IgfaAndLawLab';
-import { MarinaAndGlossaryLab } from './interactive/MarinaAndGlossaryLab';
+import { CultureIgfaAndSafetyLab } from './interactive/CultureIgfaAndSafetyLab';
 import type { AppView } from './TopNav';
 
 interface ChapterViewProps {
@@ -59,11 +65,13 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
   const [saving, setSaving] = useState(false);
   const [studyMode, setStudyMode] = useState(false);
   const [textSize, setTextSize] = useState<'sm' | 'base' | 'lg'>('base');
+  const [revealedRecall, setRevealedRecall] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     setSelectedAnswers({});
     setSubmitted(false);
     setStudyMode(false);
+    setRevealedRecall({});
   }, [chapter.id]);
 
   const chapterIndex = COURSE_CHAPTERS.findIndex((c) => c.id === chapter.id);
@@ -94,7 +102,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
   const proseSizeClass =
     textSize === 'lg' ? 'prose-lg' : textSize === 'sm' ? 'prose-sm' : '';
 
-  const isLastChapter = chapter.id === 'cap-06';
+  const isLastChapter = chapter.id === 'cap-09';
 
   return (
     <div className="bg-white dark:bg-[#111921]">
@@ -280,14 +288,29 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                       <h2 className="text-xl sm:text-2xl font-bold text-[#1F1F1F] dark:text-[#EAECEF] mb-3.5 leading-snug">
                         {sec.heading}
                       </h2>
-                      <p className="editorial-prose-ink font-medium">
-                        <RichGlossaryText text={sec.lead} maxHighlights={4} />
-                      </p>
+                      {sec.lead && (
+                        <p className="editorial-prose-ink font-medium">
+                          <RichGlossaryText text={sec.lead} maxHighlights={4} />
+                        </p>
+                      )}
                       {sec.body.map((paragraph, pIdx) => (
                         <p key={pIdx} className="editorial-prose-ink">
                           <RichGlossaryText text={paragraph} maxHighlights={5} />
                         </p>
                       ))}
+
+                      {sec.formula && (
+                        <div className="my-5 rounded-xl bg-[#F8FAFC] dark:bg-[#162230] border border-[#DCE7F2] dark:border-[#2B3D50] px-4 py-3.5 text-center space-y-1">
+                          <p className="font-mono text-sm sm:text-base font-semibold text-[#174EA6] dark:text-[#8AB4F8] tracking-wide mb-0! tabular-nums">
+                            {sec.formula.latexText}
+                          </p>
+                          {sec.formula.caption && (
+                            <p className="text-xs text-[#5F6368] dark:text-[#9AA7B5] mb-0!">
+                              {sec.formula.caption}
+                            </p>
+                          )}
+                        </div>
+                      )}
 
                       {sec.bullets && sec.bullets.length > 0 && (
                         <ul>
@@ -316,9 +339,79 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                           </div>
                         </div>
                       )}
+
+                      {sec.scienceCourt && (
+                        <div className="mt-5 rounded-2xl wc-wash-summary border border-[#C2DBFA] dark:border-[#2B4666] p-4 sm:p-5 space-y-2">
+                          <div className="flex items-center gap-2 text-xs font-semibold text-[#174EA6] dark:text-[#8AB4F8]">
+                            <Scale className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>Tribunal da Ciência · Mito vs. Evidência</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#5F6368] dark:text-[#A8B6C4] italic mb-1!">
+                            &ldquo;{sec.scienceCourt.myth}&rdquo;
+                          </p>
+                          <p className="text-xs sm:text-sm font-bold text-[#C5221F] dark:text-[#F28B82] mb-1!">
+                            Veredito: {sec.scienceCourt.verdict}
+                          </p>
+                          <p className="text-xs sm:text-sm text-[#202124] dark:text-[#DDE4EC] leading-relaxed mb-0!">
+                            <RichGlossaryText text={sec.scienceCourt.explanation} maxHighlights={4} />
+                          </p>
+                        </div>
+                      )}
                     </section>
 
-                    {/* Mid-Text Editorial Watercolor Illustration (repurposed & curated watercolor plates) */}
+                    {/* Textbook Reference Tables */}
+                    {sec.tables &&
+                      sec.tables.map((tbl, tIdx) => (
+                        <div
+                          key={`${sec.id}-tbl-${tIdx}`}
+                          className="max-w-[74ch] rounded-2xl border border-[#DCE7F2] dark:border-[#2B3D50] overflow-hidden bg-white dark:bg-[#15202B]"
+                        >
+                          {tbl.caption && (
+                            <div className="px-4 py-2.5 bg-[#F8FAFC] dark:bg-[#192634] border-b border-[#E5ECF4] dark:border-[#253545] text-xs font-semibold text-[#174EA6] dark:text-[#8AB4F8]">
+                              {tbl.caption}
+                            </div>
+                          )}
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+                              <thead>
+                                <tr className="bg-[#F4F8FC] dark:bg-[#1B2A3A] border-b border-[#DCE7F2] dark:border-[#2B3D50] text-[#1F1F1F] dark:text-[#EAECEF]">
+                                  {tbl.headers.map((h) => (
+                                    <th key={h} className="py-2.5 px-3.5 font-semibold">
+                                      {h}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#EEF2F6] dark:divide-[#243444]">
+                                {tbl.rows.map((row, rIdx) => (
+                                  <tr
+                                    key={rIdx}
+                                    className="hover:bg-[#F9FBFD] dark:hover:bg-[#192634] transition-colors"
+                                  >
+                                    {row.map((cell, cIdx) => (
+                                      <td
+                                        key={cIdx}
+                                        className={`py-2.5 px-3.5 align-top leading-relaxed ${
+                                          cIdx === 0
+                                            ? 'font-semibold text-[#1F1F1F] dark:text-[#EAECEF]'
+                                            : 'text-[#3C4043] dark:text-[#CBD5DF]'
+                                        }`}
+                                      >
+                                        {cell}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      ))}
+
+                    {/* Adapted Mineral Watercolor Textbook Chart */}
+                    {sec.chartId && <EditorialChart chartId={sec.chartId} />}
+
+                    {/* Mid-Text Editorial Watercolor Illustration */}
                     {sec.inlineFigure && (
                       <figure className="max-w-[68ch] rounded-2xl border border-[#DCE7F2] dark:border-[#2B3948] overflow-hidden bg-white dark:bg-[#18222C] shadow-2xs">
                         <div className="wc-plate-stage p-3 sm:p-4 flex items-center justify-center border-b border-[#E8EAED] dark:border-[#273443]">
@@ -326,6 +419,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                             src={sec.inlineFigure.src}
                             alt={sec.inlineFigure.alt}
                             loading="lazy"
+                            referrerPolicy="no-referrer"
                             className="w-full max-h-[300px] object-contain"
                           />
                         </div>
@@ -385,13 +479,15 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                 </h2>
               </div>
 
-              {chapter.id === 'cap-01' && <BeginnerKitAndRecordsLab />}
-              {chapter.id === 'cap-02' && <RodAnatomyLab />}
-              {chapter.id === 'cap-clima' && <WeatherAndWaterLab />}
-              {chapter.id === 'cap-03' && <OceanTacticsLab />}
-              {chapter.id === 'cap-04' && <ConservationLab onNavigate={onNavigate} />}
-              {chapter.id === 'cap-05' && <IgfaAndLawLab />}
-              {chapter.id === 'cap-06' && <MarinaAndGlossaryLab />}
+              {chapter.id === 'cap-01' && <FishBiologyLab />}
+              {chapter.id === 'cap-02' && <WeatherAndWaterLab />}
+              {chapter.id === 'cap-03' && <RodAnatomyLab />}
+              {chapter.id === 'cap-04' && <LinesAndKnotsLab />}
+              {chapter.id === 'cap-05' && <LuresAndHooksetLab />}
+              {chapter.id === 'cap-06' && <BrazilianArenasLab />}
+              {chapter.id === 'cap-07' && <OceanTacticsLab />}
+              {chapter.id === 'cap-08' && <ConservationLab onNavigate={onNavigate} />}
+              {chapter.id === 'cap-09' && <CultureIgfaAndSafetyLab />}
             </section>
 
             {/* MOOC.fi End-of-Chapter Summary Box with varied cerulean watercolor wash */}
@@ -420,6 +516,72 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                 ))}
               </ul>
             </section>
+
+            {/* Textbook Active Recall Practice (Prática de Recuperação Ativa) */}
+            {chapter.activeRecall && chapter.activeRecall.length > 0 && (
+              <section
+                id="recuperacao-ativa"
+                className="relative overflow-hidden scroll-mt-24 rounded-2xl wc-wash-review border border-[#CBE3D8] dark:border-[#244339] p-5 sm:p-7 space-y-4"
+              >
+                <WatercolorDrops tone="seafoam" position="top-right" variant="droplets-b" />
+                <div className="relative space-y-1">
+                  <div className="flex items-center gap-2 text-[#13533A] dark:text-[#7CD9A3]">
+                    <HelpCircle className="w-5 h-5" aria-hidden="true" />
+                    <h2 className="text-base sm:text-lg font-bold">
+                      Prática de Recuperação Ativa — Capítulo {chapter.number}
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5F6368] dark:text-[#A8B6C4]">
+                    Formule mentalmente sua resposta causal antes de abrir a conferência científica do livro.
+                  </p>
+                </div>
+
+                <div className="relative space-y-3">
+                  {chapter.activeRecall.map((item, rIdx) => {
+                    const isOpen = Boolean(revealedRecall[rIdx]);
+                    return (
+                      <div
+                        key={rIdx}
+                        className="rounded-xl bg-white dark:bg-[#15202B] border border-[#DCE7F2] dark:border-[#2B3D50] overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setRevealedRecall((prev) => ({ ...prev, [rIdx]: !prev[rIdx] }))
+                          }
+                          className="w-full text-left p-4 flex items-start justify-between gap-3 hover:bg-[#F8FAFC] dark:hover:bg-[#192634] transition-colors"
+                        >
+                          <span className="text-xs sm:text-sm font-semibold text-[#1F1F1F] dark:text-[#EAECEF] leading-relaxed">
+                            <span className="font-mono text-[#188038] dark:text-[#7CD9A3] mr-1.5">
+                              {rIdx + 1}.
+                            </span>
+                            {item.question}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-[#174EA6] dark:text-[#8AB4F8] whitespace-nowrap shrink-0 mt-0.5">
+                            <span>{isOpen ? 'Ocultar' : 'Conferir'}</span>
+                            <ChevronDown
+                              className={`w-4 h-4 transition-transform duration-200 ${
+                                isOpen ? 'rotate-180' : ''
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div className="px-4 pb-4 pt-2 border-t border-[#EEF2F6] dark:border-[#243444] text-xs sm:text-sm text-[#3C4043] dark:text-[#CBD5DF] leading-relaxed">
+                            <strong className="text-[#13533A] dark:text-[#7CD9A3]">
+                              Síntese esperada:
+                            </strong>{' '}
+                            <RichGlossaryText text={item.hint} maxHighlights={3} />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
 
             {/* Module Quiz Section — LOCKED BEHIND GOOGLE LOGIN */}
             <section
@@ -563,7 +725,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                   {!submitted ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E8EAED] dark:border-[#273443]">
                       <p className="text-xs text-[#5F6368] dark:text-[#9AA7B5]">
-                        Acerte pelo menos 2 de 3 questões para concluir o capítulo e carimbar esta insígnia no seu Passaporte.
+                        Acerte pelo menos 3 de {chapter.quiz.length} questões para concluir o capítulo e carimbar esta insígnia no seu Passaporte.
                       </p>
                       <button
                         type="button"
@@ -588,7 +750,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                           <p className="text-xs sm:text-sm text-[#5F6368] dark:text-[#A8B5C2]">
                             {currentResult.passed
                               ? 'Parabéns! Capítulo concluído e insígnia carimbada em aquarela no seu Passaporte.'
-                              : 'Revise o resumo acima e tente novamente para atingir pelo menos 2 acertos.'}
+                              : 'Revise o resumo acima e tente novamente para atingir pelo menos 3 acertos.'}
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -641,7 +803,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                       Bora testar tudo no quiz final e carimbar sua lembrança?
                     </h2>
                     <p className="text-xs sm:text-sm text-[#3C4043] dark:text-[#C4CFD9] leading-relaxed">
-                      Se você chegou até aqui, já entende mais de tralha, maré e cais do que muita roda de conversa por aí. A Prova Final é uma brincadeira rápida de 10 perguntas (valendo 7 acertos) para fechar seu passaporte e escolher qual destes <strong>3 carimbos em aquarela</strong> você quer estampar no seu diploma:
+                      Se você chegou até aqui, já domina biologia, tralha, leitura de água, legislação 2026 e etiqueta de cais como poucos. O Exame Final reúne <strong>15 questões integradoras</strong> (mínimo de 12 acertos · 80%) para fechar seu passaporte de 9 insígnias e escolher qual destes <strong>3 carimbos em aquarela</strong> estampará o seu Diploma Oficial:
                     </p>
 
                     <div className="grid grid-cols-3 gap-2.5 pt-1">
@@ -675,7 +837,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                         onClick={() => onNavigate('exam')}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#188038] text-white hover:bg-[#137333] text-xs sm:text-sm font-medium shadow-xs transition-colors"
                       >
-                        <span>Topar o desafio (10 questões)</span>
+                        <span>Topar o Exame Final (15 questões)</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                       <button
@@ -696,7 +858,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                         className="rounded-xl bg-gradient-to-br from-[#F5FAFF] via-[#FFFFFF] to-[#F1FAF5] border border-[#D4E2EE] p-4 text-center space-y-2.5 select-none blur-[2px] opacity-90"
                       >
                         <p className="text-[8px] font-semibold uppercase tracking-widest text-[#1A73E8]">
-                          Aprendendo a Pescar · Brasil
+                          Aprendendo a Pescar · Tratado das Águas
                         </p>
                         <p className="font-editorial text-sm font-bold text-[#1F1F1F]">
                           Diploma Oficial de Conclusão
@@ -714,7 +876,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                           Seu Nome Aqui
                         </p>
                         <p className="text-[8px] text-[#5F6368]">
-                          7 capítulos concluídos · Desafio final aprovado
+                          9 capítulos concluídos · Exame Final aprovado (≥ 80%)
                         </p>
                       </div>
 
@@ -767,7 +929,7 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                   onClick={() => onNavigate('exam')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#188038] text-white hover:bg-[#137333] text-xs sm:text-sm font-medium transition-colors"
                 >
-                  <span>Ir para a brincadeira final (10 questões)</span>
+                  <span>Ir para o Exame Final (15 questões)</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
@@ -805,6 +967,14 @@ export function ChapterView({ chapter, onOpenChapter, onNavigate }: ChapterViewP
                 >
                   Resumo do capítulo
                 </a>
+                {chapter.activeRecall && chapter.activeRecall.length > 0 && (
+                  <a
+                    href="#recuperacao-ativa"
+                    className="block pl-3.5 py-1.5 text-xs text-[#5F6368] dark:text-[#A8B6C4] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] border-l-2 border-transparent hover:border-[#1A73E8] -ml-px transition-colors"
+                  >
+                    Prática de recuperação
+                  </a>
+                )}
                 <a
                   href="#quiz-modulo"
                   className="block pl-3.5 py-1.5 text-xs font-medium text-[#1A73E8] dark:text-[#8AB4F8] border-l-2 border-transparent hover:border-[#1A73E8] -ml-px transition-colors"

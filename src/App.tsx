@@ -4,6 +4,7 @@ import { CourseProvider, useCourse } from './context/CourseContext';
 import { TopNav, type AppView } from './components/TopNav';
 import { HomeView } from './components/HomeView';
 import { ChapterView } from './components/ChapterView';
+import { AppsHubView } from './components/AppsHubView';
 import { SpeciesEncyclopediaView } from './components/SpeciesEncyclopediaView';
 import { FinalExamView } from './components/FinalExamView';
 import { DashboardView } from './components/DashboardView';
@@ -41,7 +42,7 @@ function AppShell() {
   }, [darkMode]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [activeView, activeChapterId]);
 
   const handleOpenChapter = (chapterId: string) => {
@@ -97,6 +98,10 @@ function AppShell() {
           />
         )}
 
+        {activeView === 'apps' && (
+          <AppsHubView onNavigate={handleNavigate} onOpenChapter={handleOpenChapter} />
+        )}
+
         {activeView === 'species' && (
           <SpeciesEncyclopediaView onNavigate={handleNavigate} />
         )}
@@ -131,10 +136,10 @@ function AppShell() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1 max-w-xl">
               <p className="font-semibold text-sm text-[#1F1F1F] dark:text-[#EAECEF]">
-                Aprendendo a Pescar
+                Aprendendo a Pescar · A Arte da Pesca: Tratado das Águas
               </p>
               <p className="leading-relaxed">
-                Curso aberto e gratuito para dar os primeiros passos na pesca esportiva no Brasil, com foco em conservação, técnica e leitura de água.
+                Curso aberto e gratuito em 4 trilhas e 9 capítulos ilustrados em aquarela, com 9 laboratórios interativos, 47 espécies brasileiras auditadas (legislação 2026), regras IGFA e diploma oficial.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 font-medium shrink-0">
@@ -144,6 +149,13 @@ function AppShell() {
                 className="hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors"
               >
                 Curso
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('apps')}
+                className="hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors"
+              >
+                Apps e Simuladores
               </button>
               <button
                 type="button"

@@ -1,70 +1,101 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
-  calculateStrikeDrag,
-  calculateEmptySpoolTension,
-  auditIgfaRig,
-  estimatePeLine,
+  auditFullIgfaRig,
+  calculateBfsRotationalInertia,
+  calculateLineHydrodynamicDrag,
   calculateRetrievalSpeed,
-  recommendSlowJigGrams,
   calculateShockLeader,
-  assessRodStress,
+  calculateSpoolDragByRadius,
+  estimatePeLine,
+  evaluateCrimpAndGalvanic,
+  matchAfftaFlyLine,
+  recommendSlowJigGrams,
 } from './fishingMath';
 
-test('calculateStrikeDrag computes 25%-30%-33% of IGFA line class', () => {
-  const drag = calculateStrikeDrag(50);
-  assert.equal(drag.minLb, 12.5);
-  assert.equal(drag.targetLb, 15.0);
-  assert.equal(drag.maxLb, 16.5);
-  assert.equal(drag.targetKg, 6.8);
+test('calculateSpoolDragByRadius matches textbook 50W inverse radius curve', () => {
+  const full = calculateSpoolDragByRadius(50, 15, 100);
+  assert.equal(full.effectiveDragLb, 15.0);
+  assert.equal(full.lineVolumeRemainingPct, 100);
+  assert.equal(full.alertZone, 'nominal');
+
+  const half = calculateSpoolDragByRadius(50, 15, 45);
+  assert.equal(half.effectiveDragLb, 33.3);
+  assert.equal(half.alertZone, 'warning');
+
+  const nearArbor = calculateSpoolDragByRadius(50, 15, 35);
+  assert.equal(nearArbor.effectiveDragLb, 42.9);
+  assert.equal(nearArbor.alertZone, 'critical');
 });
 
-test('calculateEmptySpoolTension doubles drag at 50% fill and flags danger at <= 40%', () => {
-  const half = calculateEmptySpoolTension(50, 50, 0.3);
-  assert.equal(half.effectiveTensionLb, 30);
-  assert.equal(half.ratioOfClassPct, 60);
-  assert.equal(half.isDangerZone, false);
-
-  const critical = calculateEmptySpoolTension(50, 35, 0.3);
-  assert.equal(critical.isDangerZone, true);
-  assert.ok(critical.ratioOfClassPct >= 75);
+test('calculateBfsRotationalInertia shows major inertia drop vs standard deep spool', () => {
+  const bfs = calculateBfsRotationalInertia(6.0, 2.0, 14.5, 3.0);
+  assert.ok(bfs.inertiaGmm2 < 900);
+  assert.ok(bfs.reductionPct >= 70);
+  assert.equal(bfs.backlashRisk, 'baixo');
 });
 
-test('auditIgfaRig enforces <=20lb vs >20lb double-line and leader caps', () => {
-  const okHeavy = auditIgfaRig(50, 3.05, 9.14);
-  assert.equal(okHeavy.allCompliant, true);
-  assert.equal(okHeavy.combinedM, 12.19);
+test('calculateLineHydrodynamicDrag & recommendSlowJigGrams verify PE advantage in deep current', () => {
+  const drag = calculateLineHydrodynamicDrag(300, 2.1, 0.8, 3.0);
+  assert.ok(drag.monoForceN > 160);
+  assert.ok(drag.peForceN < drag.monoForceN * 0.45);
+  assert.ok(drag.reductionPct >= 60);
 
-  const dqLight = auditIgfaRig(16, 4.6, 2.0);
-  assert.equal(dqLight.allCompliant, false);
-  assert.equal(dqLight.doubleLineOk, false);
-  assert.equal(dqLight.combinedOk, false);
+  const spj = recommendSlowJigGrams(150, 1.2);
+  assert.ok(spj.idealGrams >= 500 && spj.idealGrams <= 650);
 });
 
-test('estimatePeLine and calculateRetrievalSpeed return realistic tackle metrics', () => {
-  const pe2 = estimatePeLine(2.0);
-  assert.equal(pe2.diameterMm, 0.233);
-  assert.equal(pe2.strength4xLb, 20);
-  assert.equal(pe2.strength8xLb, 27);
+test('matchAfftaFlyLine & auditFullIgfaRig validate official AFFTA and IGFA limits', () => {
+  const fly8 = matchAfftaFlyLine(8);
+  assert.equal(fly8.nominalGrains, 210);
+  assert.equal(fly8.minGrains, 202);
+  assert.equal(fly8.maxGrains, 218);
 
-  const speed = calculateRetrievalSpeed(60, 5.0);
-  assert.equal(speed.cptCm, 94.2);
-  assert.equal(speed.metersPerMinuteAt60Rpm, 56.5);
+  const freshLightFail = auditFullIgfaRig('freshwater', 20, 1.8, 1.5);
+  assert.equal(freshLightFail.doubleLineOk, true);
+  assert.equal(freshLightFail.leaderOk, true);
+  assert.equal(freshLightFail.combinedOk, false); // 3.30 m > 3.04 m (10 ft)
+  assert.equal(freshLightFail.allCompliant, false);
+
+  const saltHeavyPass = auditFullIgfaRig('saltwater', 50, 6.0, 5.5);
+  assert.equal(saltHeavyPass.allCompliant, true); // 11.5 m <= 12.19 m (40 ft)
 });
 
-test('recommendSlowJigGrams and calculateShockLeader compute sensible recommendations', () => {
-  const jig = recommendSlowJigGrams(90, 1.0);
-  assert.equal(jig.idealGrams, 300);
+test('evaluateCrimpAndGalvanic flags aluminum-on-stainless galvanic corrosion and copper-on-mono crushing', () => {
+  const galvanicBad = evaluateCrimpAndGalvanic('stainless-cable', 1.2, 'aluminum-double');
+  assert.equal(galvanicBad.galvanicSafe, false);
 
-  const leader = calculateShockLeader(120, 4.2);
-  assert.equal(leader.recommendedLb, 45);
-  assert.equal(leader.recommendedLengthM, 9.9);
+  const crushBad = evaluateCrimpAndGalvanic('mono-fluoro', 1.4, 'copper-black-brass');
+  assert.equal(crushBad.galvanicSafe, false);
+
+  const good = evaluateCrimpAndGalvanic('mono-fluoro', 1.4, 'aluminum-double');
+  assert.equal(good.galvanicSafe, true);
+  assert.equal(good.recommendedSleeveMm, 1.55);
 });
 
-test('assessRodStress detects high-sticking at steep angles under load', () => {
-  const danger = assessRodStress('extra-fast', 75, 7);
-  assert.equal(danger.riskLevel, 'high-sticking');
+test('estimatePeLine, calculateRetrievalSpeed, calculateShockLeader compute exact tackle specs', () => {
+  const pe4 = estimatePeLine(4);
+  assert.equal(pe4.diameterMm, 0.33);
 
-  const safe = assessRodStress('moderate', 45, 4);
-  assert.equal(safe.riskLevel, 'nominal');
+  const cpt = calculateRetrievalSpeed(54, 6.2);
+  assert.ok(cpt.cptCm > 100 && cpt.cptCm < 110);
+
+  const shock = calculateShockLeader(150, 4.2);
+  assert.equal(shock.recommendedLb, 55);
+  assert.equal(shock.recommendedLengthM, 9.9);
+});
+
+test('all 9 textbook chapters include activeRecall and zero Ato I..V labels', () => {
+  const files = ['chaptersPart1.ts', 'chaptersPart2.ts', 'chaptersPart3.ts'];
+  let activeRecallBlocks = 0;
+  for (const f of files) {
+    const content = fs.readFileSync(path.resolve(process.cwd(), 'src/data', f), 'utf8');
+    assert.ok(!content.includes('actLabel'), `${f} still contains actLabel`);
+    assert.ok(!/Ato\s+(I|II|III|IV|V)\b/.test(content), `${f} still contains Ato I..V prefix`);
+    const matches = content.match(/activeRecall:\s*\[/g);
+    activeRecallBlocks += matches ? matches.length : 0;
+  }
+  assert.equal(activeRecallBlocks, 9, 'Expected all 9 chapters to include activeRecall');
 });

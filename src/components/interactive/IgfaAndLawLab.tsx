@@ -40,7 +40,13 @@ export function IgfaAndLawLab() {
   const [igfaClass, setIgfaClass] = useState<number>(50);
   const [doubleM, setDoubleM] = useState<number>(3.0);
   const [leaderM, setLeaderM] = useState<number>(8.5);
-  const [hoistedFlagIds, setHoistedFlagIds] = useState<string[]>(['marlin-azul', 'release']);
+  const [hoistedFlagIds, setHoistedFlagIds] = useState<string[]>([
+    'marlin-azul',
+    'dourado',
+    'wahoo',
+    'atum',
+    'release-tag',
+  ]);
   const [regimeFilter, setRegimeFilter] = useState<string>('todos');
 
   const audit = useMemo(
@@ -314,9 +320,7 @@ export function IgfaAndLawLab() {
                   }`}
                 >
                   <Flag className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>
-                    {flag.rank}. {flag.name}
-                  </span>
+                  <span>{flag.name}</span>
                 </button>
               );
             })}

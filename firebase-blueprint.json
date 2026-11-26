@@ -86,7 +86,7 @@
     },
     "ExamAttempt": {
       "title": "ExamAttempt",
-      "description": "Immutable record of a 10-question final exam submission and master certificate unlock.",
+      "description": "Immutable record of a 15-question integrative final exam submission (10..20 bounded questions) and master certificate unlock.",
       "type": "object",
       "properties": {
         "userId": {
@@ -117,57 +117,6 @@
         }
       },
       "required": ["userId", "score", "total", "percentage", "passed", "certificateCode", "createdAt"]
-    },
-    "StudioDraft": {
-      "title": "StudioDraft",
-      "description": "Editorial module draft produced by the Gemini multi-agent studio.",
-      "type": "object",
-      "properties": {
-        "userId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
-        },
-        "topic": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 160
-        },
-        "title": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 160
-        },
-        "summary": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 1200
-        },
-        "editorialBody": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 8000
-        },
-        "visualBrief": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 2000
-        },
-        "interactiveIdea": {
-          "type": "string",
-          "minLength": 2,
-          "maxLength": 2000
-        },
-        "quizCount": {
-          "type": "integer"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        }
-      },
-      "required": ["userId", "topic", "title", "summary", "editorialBody", "visualBrief", "interactiveIdea", "quizCount", "createdAt"]
     }
   },
   "firestore": {
@@ -182,10 +131,6 @@
     "/users/{userId}/examAttempts/{attemptId}": {
       "schema": { "$ref": "#/entities/ExamAttempt" },
       "description": "Immutable final exam attempt history."
-    },
-    "/users/{userId}/studioDrafts/{draftId}": {
-      "schema": { "$ref": "#/entities/StudioDraft" },
-      "description": "Saved multi-agent editorial drafts."
     }
   }
 }

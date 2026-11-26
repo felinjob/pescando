@@ -24,15 +24,6 @@ import { LabTabs } from './LabTabs';
 
 type MarinaTab = 'saltwater' | 'backpack' | 'safety' | 'flashcards' | 'etiquette' | 'glossary';
 
-const MARINA_TABS: { id: MarinaTab; label: string }[] = [
-  { id: 'saltwater', label: '1. Pós-Mar' },
-  { id: 'backpack', label: '2. Mochila' },
-  { id: 'safety', label: '3. Segurança' },
-  { id: 'flashcards', label: '4. Flashcards' },
-  { id: 'etiquette', label: '5. Erros e Etiqueta' },
-  { id: 'glossary', label: '6. Glossário (38)' },
-];
-
 interface GlossaryEntry {
   id: string;
   term: string;
@@ -52,6 +43,15 @@ interface FlashcardPrompt {
 
 const GLOSSARY_LIST = glossaryData as GlossaryEntry[];
 const FLASHCARDS = fsrsPromptsData as FlashcardPrompt[];
+
+const MARINA_TABS: { id: MarinaTab; label: string }[] = [
+  { id: 'saltwater', label: '1. Pós-Mar' },
+  { id: 'backpack', label: '2. Mochila' },
+  { id: 'safety', label: '3. Segurança' },
+  { id: 'flashcards', label: `4. Flashcards (${FLASHCARDS.length})` },
+  { id: 'etiquette', label: '5. Erros e Etiqueta' },
+  { id: 'glossary', label: `6. Glossário (${GLOSSARY_LIST.length})` },
+];
 
 export function MarinaAndGlossaryLab() {
   const { checklistSteps, toggleChecklistStep } = useCourse();

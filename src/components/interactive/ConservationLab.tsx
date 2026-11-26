@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, CheckCircle2, Fish } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Fish, Scale } from 'lucide-react';
 import { EditorialPlate, type PlateInteractiveItem } from '../EditorialPlate';
 import { CONSERVATION_CHART_DATA } from '../../data/courseContent';
+import legislationData from '../../data/legislation2026.json';
 import { HookAnatomyDiagram, type HookDiagramMode } from './HookAnatomyDiagram';
 import { LabTabs } from './LabTabs';
 import type { AppView } from '../TopNav';
@@ -10,12 +11,27 @@ interface ConservationLabProps {
   onNavigate: (view: AppView) => void;
 }
 
-type ConservationTab = 'hooks' | 'science' | 'barotrauma';
+interface LawRow {
+  id: string;
+  commonName: string;
+  scientificName: string;
+  statusMMA2026: string;
+  regimeCategory: string;
+  legalBasis: string;
+  regime2026: string;
+  minMaxSize: string;
+  notes: string;
+}
+
+const LAW_ROWS = legislationData as LawRow[];
+
+type ConservationTab = 'hooks' | 'science' | 'barotrauma' | 'law2026';
 
 const CONSERVATION_TABS: { id: ConservationTab; label: string }[] = [
-  { id: 'hooks', label: '1. Circle vs Anzol J' },
-  { id: 'science', label: '2. Dados de Sobrevivência' },
-  { id: 'barotrauma', label: '3. Barotrauma' },
+  { id: 'hooks', label: '1. Circle 0° vs Offset 15°' },
+  { id: 'science', label: '2. Regra dos 10s e Cooke' },
+  { id: 'barotrauma', label: '3. Barotrauma (Lei de Boyle)' },
+  { id: 'law2026', label: '4. Quadro Legal 2026 (17)' },
 ];
 
 const HOOK_PLATE_ITEMS: PlateInteractiveItem[] = [
@@ -49,6 +65,12 @@ export function ConservationLab({ onNavigate }: ConservationLabProps) {
   const [activeTab, setActiveTab] = useState<ConservationTab>('hooks');
   const [hookMode, setHookMode] = useState<HookDiagramMode>('circle');
   const [captureDepthM, setCaptureDepthM] = useState<number>(45);
+  const [lawFilter, setLawFilter] = useState<string>('todos');
+
+  const filteredLawRows = useMemo(() => {
+    if (lawFilter === 'todos') return LAW_ROWS;
+    return LAW_ROWS.filter((r) => r.regimeCategory === lawFilter);
+  }, [lawFilter]);
 
   const barotrauma = useMemo(() => {
     const pressureAtDepthAtm = 1 + captureDepthM / 10;
@@ -249,13 +271,70 @@ export function ConservationLab({ onNavigate }: ConservationLabProps) {
       </section>
       )}
 
+      {activeTab === 'law2026' && (
+        <section className="mooc-card p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E8EAED] pb-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#174EA6]">
+                Portarias GM/MMA 1.666, 1.667 e 1.748/2026 · Port. 59-C/2018 · IN 12/2005
+              </p>
+              <h3 className="text-xl sm:text-2xl font-semibold text-[#1F1F1F] mt-1 tracking-tight">
+                Consulta Rápida de Regimes Legais 2026
+              </h3>
+            </div>
+            <Scale className="w-5 h-5 text-[#174EA6] shrink-0" aria-hidden="true" />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'todos', label: 'Todos (17)' },
+              { id: 'proibido', label: 'Captura Proibida 2026' },
+              { id: 'pesque-e-solte', label: '100% Pesque-e-Solte' },
+              { id: 'cota-e-tamanho', label: 'Cota, Medida e Defeso' },
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setLawFilter(f.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  lawFilter === f.id
+                    ? 'bg-[#174EA6] text-white border-[#174EA6]'
+                    : 'bg-white text-[#3C4043] border-[#DADCE0] hover:border-[#174EA6]'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {filteredLawRows.map((item) => (
+              <div
+                key={item.id}
+                className="p-3.5 rounded-xl bg-[#F8F9FA] border border-[#E8EAED] space-y-1.5"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <h4 className="text-sm font-semibold text-[#1F1F1F]">{item.commonName}</h4>
+                  <span className="text-[11px] font-mono text-[#5F6368] shrink-0">
+                    {item.statusMMA2026}
+                  </span>
+                </div>
+                <p className="text-xs italic text-[#5F6368]">{item.scientificName} · {item.legalBasis}</p>
+                <p className="text-xs font-medium text-[#1F1F1F]">{item.regime2026}</p>
+                <p className="text-xs text-[#3C4043] leading-relaxed">{item.notes}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="bg-[#E8F0FE] border border-[#D2E3FC] rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
           <p className="text-xs font-semibold text-[#174EA6]">
-            Almanaque Naturalista · 22 Espécies Brasileiras
+            Almanaque Naturalista em Aquarela · 47 Espécies Brasileiras Auditadas
           </p>
           <p className="text-xs sm:text-sm text-[#3C4043] leading-[1.45]">
-            Explore o catálogo ilustrado de A a Z com habitat, tamanho mínimo e dicas de manejo.
+            Explore o catálogo completo de A a Z com regime legal 2026, diagnósticos anti-confusão e medidas mínimas.
           </p>
         </div>
         <button
@@ -264,7 +343,7 @@ export function ConservationLab({ onNavigate }: ConservationLabProps) {
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-white bg-[#1A73E8] hover:bg-[#1557B0] transition-colors shrink-0"
         >
           <Fish className="w-4 h-4" aria-hidden="true" />
-          <span>Abrir Guia de Espécies</span>
+          <span>Abrir Guia de 47 Espécies</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </section>

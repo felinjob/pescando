@@ -77,8 +77,8 @@ service cloud.firestore {
       return data.keys().hasAll(['userId', 'score', 'total', 'percentage', 'passed', 'certificateCode', 'createdAt'])
         && data.keys().hasOnly(['userId', 'score', 'total', 'percentage', 'passed', 'certificateCode', 'createdAt'])
         && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
-        && data.score is int && data.score >= 0 && data.score <= 10
-        && data.total is int && data.total == 10
+        && data.total is int && data.total >= 10 && data.total <= 20
+        && data.score is int && data.score >= 0 && data.score <= data.total
         && data.percentage is int && data.percentage >= 0 && data.percentage <= 100
         && data.passed is bool
         && data.certificateCode is string && data.certificateCode.size() <= 40
@@ -87,19 +87,20 @@ service cloud.firestore {
 
     // Collection: /users/{userId}
     match /users/{userId} {
-      allow get: if isValidId(userId) && isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(userId);
       allow list: if false;
 
-      allow create: if isValidId(userId)
-        && isOwner(userId)
+      allow create: if isOwner(userId)
+        && isValidId(userId)
         && isValidStudentProfile(incoming(), userId)
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
-      allow update: if isValidId(userId)
-        && isOwner(userId)
+      allow update: if isOwner(userId)
+        && isValidId(userId)
         && isValidStudentProfile(incoming(), userId)
         && incoming().uid == existing().uid
+        && incoming().email == existing().email
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
@@ -117,45 +118,45 @@ service cloud.firestore {
 
       // Subcollection: /users/{userId}/chapterProgress/{chapterId}
       match /chapterProgress/{chapterId} {
-        allow get: if isValidId(userId) && isValidChapterId(chapterId) && isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(userId) && isValidChapterId(chapterId) && userExists(userId);
         allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
 
-        allow create: if isValidId(userId)
+        allow create: if isOwner(userId)
+          && isValidId(userId)
           && isValidChapterId(chapterId)
-          && isOwner(userId)
           && isValidChapterProgress(incoming(), userId, chapterId)
           && incoming().createdAt == request.time
           && incoming().updatedAt == request.time
           && userExists(userId);
 
-        allow update: if isValidId(userId)
+        allow update: if isOwner(userId)
+          && isValidId(userId)
           && isValidChapterId(chapterId)
-          && isOwner(userId)
           && isValidChapterProgress(incoming(), userId, chapterId)
           && incoming().userId == existing().userId
           && incoming().chapterId == existing().chapterId
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && userExists(userId)
           && (
             // Action: Update quiz score and chapter completion status
             incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'quizScore', 'quizTotal', 'quizCorrect', 'certificateCode', 'updatedAt'])
             ||
             // Action: Mark chapter completed
             incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'certificateCode', 'updatedAt'])
-          );
+          )
+          && userExists(userId);
 
         allow delete: if false;
       }
 
       // Subcollection: /users/{userId}/examAttempts/{attemptId} (append-only)
       match /examAttempts/{attemptId} {
-        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(attemptId) && userExists(userId);
         allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
 
-        allow create: if isValidId(userId)
+        allow create: if isOwner(userId)
+          && isValidId(userId)
           && isValidId(attemptId)
-          && isOwner(userId)
           && isValidExamAttempt(incoming(), userId)
           && incoming().createdAt == request.time
           && userExists(userId);

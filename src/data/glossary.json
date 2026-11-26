@@ -1,268 +1,394 @@
 [
   {
+    "id": "linha-lateral",
+    "term": "Linha Lateral (Neuromastos)",
+    "category": "Biologia & Lei",
+    "shortDef": "Sistema mecanorreceptor longitudinal ao longo dos flancos do peixe que detecta variações hidrodinâmicas de pressão e vibração de baixa frequência.",
+    "causalMechanism": "Células ciliadas dentro de canais subcutâneos sentem deslocamentos de água provocados por presas feridas, hélices, colheres e chocalhos (rattlin), permitindo ao predador atacar com precisão cirúrgica mesmo em água barrenta ou escuridão total."
+  },
+  {
+    "id": "endotermia-regional",
+    "term": "Endotermia Regional (Rete Mirabile)",
+    "category": "Biologia & Lei",
+    "shortDef": "Capacidade fisiológica de atuns, marlins e tubarões lamnídeos de manter músculos, olhos e cérebro aquecidos acima da temperatura da água.",
+    "causalMechanism": "Uma rede contracorrente de vasos sanguíneos (rete mirabile) conserva o calor metabólico, triplicando a velocidade de resposta neural e a potência muscular em águas frias e profundas abaixo da termoclina."
+  },
+  {
+    "id": "coeficiente-q10",
+    "term": "Regra Metabólica Q10",
+    "category": "Biologia & Lei",
+    "shortDef": "Princípio termodinâmico segundo o qual a taxa metabólica de peixes ectotérmicos aproximadamente dobra (ou cai pela metade) a cada variação de 10°C na água.",
+    "causalMechanism": "Quando entra uma frente fria e a água cai de 26°C para 18°C, a digestão e a explosão muscular de tucunarés e robalos desaceleram drasticamente, exigindo iscas suspending com pausas longas de 3 a 10 segundos."
+  },
+  {
+    "id": "protandria-protoginia",
+    "term": "Protandria vs. Protoginia",
+    "category": "Biologia & Lei",
+    "shortDef": "Hermafroditismo sequencial em que a espécie muda de sexo ao crescer: protândricos nascem machos e viram fêmeas; protogínicos nascem fêmeas e viram machos.",
+    "causalMechanism": "Robalos são protândricos (exemplares gigantes >70 cm são fêmeas matrizes repletas de milhões de óvulos); garoupas são protogínicas (exemplares >73 cm são os raros machos dominantes). Abater gigantes decapita a reprodução do estoque inteiro."
+  },
+  {
+    "id": "fisoclisto-fisostomo",
+    "term": "Fisóclisto vs. Fisóstomo",
+    "category": "Biologia & Lei",
+    "shortDef": "Classificação anatômica da bexiga natatória: fechada sem duto para o esôfago (fisóclistos) ou conectada ao trato digestivo (fisóstomos).",
+    "causalMechanism": "Garoupas, pargos, namorados e tucunarés são fisóclistos e ajustam o gás lentamente pelo sangue, sofrendo barotrauma grave ao subir de >15 m; já bagres, carpas e tarpons (fisóstomos) conseguem expelir bolhas pela boca."
+  },
+  {
+    "id": "costura-agua",
+    "term": "Costura de Água (Current Seam)",
+    "category": "Biologia & Lei",
+    "shortDef": "Linha visível na superfície onde duas correntes de velocidades ou cores distintas se encontram em rios, estuários ou mar aberto.",
+    "causalMechanism": "Funciona como esteira rolante de alimento: o predador estaciona no lado mais lento gastando energia mínima e embosca presas desorientadas trazidas pelo veio rápido."
+  },
+  {
+    "id": "repiquete",
+    "term": "Repiquete Hidrológico",
+    "category": "Biologia & Lei",
+    "shortDef": "Subida repentina do nível de rios amazônicos durante a estação seca provocada por chuvas nas cabeceiras.",
+    "causalMechanism": "Em poucas horas a água invade novamente o igapó (floresta alagada); os peixes-isca se espalham entre as árvores e o Tucunaré-Açu abandona as praias e bocas de lagoa, exigindo mudança imediata para iscas de subsuperfície ou pontos a jusante."
+  },
+  {
+    "id": "turnover",
+    "term": "Turnover (Inversão Térmica)",
+    "category": "Biologia & Lei",
+    "shortDef": "Mistura vertical brusca da coluna d'água em represas e lagos quando uma frente fria resfria a superfície, tornando-a mais densa que o fundo.",
+    "causalMechanism": "A água superficial afunda e empurra para cima a água anóxica (pobre em oxigênio e com matéria orgânica em decomposição) do hipolímnio, deixando os peixes apáticos e concentrados apenas em cabeceiras rasas oxigenadas pelo vento."
+  },
+  {
     "id": "talude",
     "term": "Talude (O Corte)",
     "category": "Biologia & Lei",
     "shortDef": "Queda abrupta do fundo oceânico onde a plataforma continental despenca de 100–200 m para além de 1.000 m.",
-    "causalMechanism": "As correntes profundas batem nessa parede submarina e sobem trazendo nutrientes frios, concentrando plâncton, cardumes de isca e grandes pelágicos de bico entre 43 e 55 MN da costa fluminense."
+    "causalMechanism": "As correntes profundas batem nessa parede submarina e sobem trazendo nutrientes frios, concentrando plâncton, cardumes de isca e grandes pelágicos de bico entre 43 e 55 MN da costa fluminense e a apenas 18–30 MN na Bahia e Espírito Santo."
   },
   {
     "id": "ressurgencia",
-    "term": "Ressurgência",
+    "term": "Ressurgência Costeira",
     "category": "Biologia & Lei",
-    "shortDef": "Afloramento de águas profundas frias (até 14°C em Cabo Frio) ricas em nutrientes até a superfície.",
-    "causalMechanism": "O vento Nordeste contínuo empurra a camada superficial quente para o largo; a massa fria abissal sobe para preencher o vazio, explodindo a cadeia alimentar mas bloqueando espécies de água quente quando chega gelada à costa."
-  },
-  {
-    "id": "high-sticking",
-    "term": "High-Sticking",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Erro mecânico de levantar a vara acima de 65°–90° sob carga pesada, sobretudo perto do barco.",
-    "causalMechanism": "Concentra toda a tensão em poucos centímetros da ponteira fina de carbono em vez de distribuí-la até a base (butt), causando colapso imediato das paredes do tubo por compressão."
-  },
-  {
-    "id": "wind-on-leader",
-    "term": "Wind-On Leader",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Líder grosso encamisado em luva de Dacron/hollow core ligado loop-to-loop à linha dupla.",
-    "causalMechanism": "Passa sem trancos pelos passadores direto para o carretel, permitindo ao pescador trazer o peixe até o costado sem que o marinheiro precise segurar o líder na mão sob carga."
-  },
-  {
-    "id": "drop-back",
-    "term": "Drop-Back",
-    "category": "Oceânica & Cais",
-    "shortDef": "Abertura imediata da carretilha para freespool no instante em que o peixe de bico ataca o pitch bait.",
-    "causalMechanism": "Simula uma presa atordoada ou morta afundando, dando tempo para o marlin engolir a isca e virar a cabeça, momento em que o circle hook desliza para o canto da boca ao fechar o freio."
-  },
-  {
-    "id": "sancocho",
-    "term": "Sancocho",
-    "category": "Oceânica & Cais",
-    "shortDef": "Perda de um peixe de bico no bait-and-switch por tensionar a linha ou fisgar cedo demais.",
-    "causalMechanism": "Fechar a alavanca ou dar ferrada antes de o marlin engolir e virar arranca o circle hook da boca, deixando muitas vezes apenas o corpo mutilado do ballyhoo na linha."
-  },
-  {
-    "id": "balseiro",
-    "term": "Balseiro (Weedline)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Linha flutuante de sargaço, galhos, troncos ou detritos reunidos por convergência de correntes.",
-    "causalMechanism": "Funciona como oásis de sombra e abrigo em mar aberto: peixes-isca se escondem embaixo, atraindo dourados, wahoos e peixes de bico que patrulham toda a borda."
-  },
-  {
-    "id": "acender",
-    "term": "Acender (Lit Up)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Explosão instantânea de cor azul-cobalto neon nas faixas laterais do marlin ou sailfish ao atacar.",
-    "causalMechanism": "Descarga hormonal de excitação predatória sobre os cromatóforos da pele: sinal visual inequívoco na esteira de que o peixe está em modo de caça ativa."
-  },
-  {
-    "id": "backing-down",
-    "term": "Backing Down (Dar Ré)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Manobra em que o comandante engata ré agressiva perseguindo um peixe de bico em corrida.",
-    "causalMechanism": "Reduz drasticamente a distância entre o barco e o peixe, recupera centenas de metros de linha na bobina e corta o risco de estouro pelo efeito bobina vazia e arrasto hidrodinâmico."
-  },
-  {
-    "id": "bait-and-switch",
-    "term": "Bait-and-Switch",
-    "category": "Oceânica & Cais",
-    "shortDef": "Coreografia oceânica de atrair peixes de bico com teasers sem anzol e lançar um pitch bait na frente do bico.",
-    "causalMechanism": "Separa o estímulo visual (cadeia de lulas/dredges) da captura com circle hook, multiplicando a taxa de ferrada limpa no canto da boca."
-  },
-  {
-    "id": "ballyhoo",
-    "term": "Ballyhoo (Agulhinha)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Peixe alongado de bico fino (Hemiramphus), padrão mundial de isca natural para corrico oceânico.",
-    "causalMechanism": "Seu perfil hidrodinâmico fino permite nadar reto a 7–8 nós sem girar na água quando os olhos são removidos, a espinha amaciada e o chumbo de queixo (chin weight) balanceado."
-  },
-  {
-    "id": "calca-branca",
-    "term": "Calça Branca",
-    "category": "Oceânica & Cais",
-    "shortDef": "Gíria de cais para o novato na pesca oceânica, frequentemente de roupa clara inadequada ao sangue e sal.",
-    "causalMechanism": "Identifica quem ainda desconhece etiqueta de convés, hierarquia de bandeiras ou mecânica de alavanca; respeito se ganha ouvindo a tripulação e operando limpo."
-  },
-  {
-    "id": "chum",
-    "term": "Chum / Ceva (Chumming)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Trilha contínua de pedaços de sardinha, sangue e óleo lançada na correnteza atrás do barco.",
-    "causalMechanism": "Cria um corredor olfativo contínuo (chum slick) que puxa atuns, dourados e peixes de fundo contra a corrente diretamente até a zona onde as iscas com anzol derivam soltas."
-  },
-  {
-    "id": "dredge",
-    "term": "Dredge",
-    "category": "Oceânica & Cais",
-    "shortDef": "Armação radial submersa tipo guarda-chuva carregando dezenas de iscas naturais ou lulas plásticas sem anzol.",
-    "causalMechanism": "Simula um cardume compacto completo debaixo da esteira, gerando assinatura visual e de pressão que arrasta marlins profundos até a popa."
-  },
-  {
-    "id": "fish-on",
-    "term": "Fish On!",
-    "category": "Oceânica & Cais",
-    "shortDef": "Grito padrão de convés anunciando peixe ferrado na linha.",
-    "causalMechanism": "Dispara protocolo imediato de equipe: todos os demais recolhem as outras linhas para limpar a popa, o comandante alinha o barco e libera espaço para o pescador titular."
-  },
-  {
-    "id": "freespool",
-    "term": "Freespool",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Posição de alavanca totalmente recuada onde o carretel gira livre sem resistência de freio.",
-    "causalMechanism": "Essencial para dar linha no drop-back ou descer jigs rápidos; exige controle leve do polegar na borda da bobina para impedir a cabeleira por inércia."
-  },
-  {
-    "id": "gaff",
-    "term": "Gaff (Bicheiro)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Haste longa com gancho metálico usada exclusivamente para embarcar peixes destinados ao consumo (gelo).",
-    "causalMechanism": "Perfura o corpo do peixe com trauma letal, sendo estritamente proibido em qualquer espécie de pesque-e-solte, torneios de liberação ou espécies protegidas."
-  },
-  {
-    "id": "grander",
-    "term": "Grander",
-    "category": "Oceânica & Cais",
-    "shortDef": "Marlin ou atum acima de 1.000 libras (453,6 kg), marco supremo da pesca oceânica mundial.",
-    "causalMechanism": "O recorde mundial absoluto IGFA de Marlin Azul (636 kg / 1.402 lb) foi capturado no Brasil, em Vitória-ES, por Paulo Amorim em 1992."
-  },
-  {
-    "id": "leadering",
-    "term": "Leadering (Segurar o Líder)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Ato técnico de o marinheiro segurar apenas o líder com luvas na fase final da briga.",
-    "causalMechanism": "Em torneios IGFA, tocar o líder já valida a soltura oficial; porém o marinheiro jamais pode enrolar a linha na mão sem soltura rápida nem tocar na linha dupla."
-  },
-  {
-    "id": "outrigger",
-    "term": "Outrigger (Tangão)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Longas hastes laterais de alumínio ou carbono projetadas para fora do casco com clipes de liberação.",
-    "causalMechanism": "Alargam a frente de corrico para fora da espuma, impedem enrosco nas curvas, elevam o ângulo das linhas e servem de mastro (boreste) para içar as bandeiras de captura."
-  },
-  {
-    "id": "pitch-bait",
-    "term": "Pitch Bait",
-    "category": "Oceânica & Cais",
-    "shortDef": "Vara leve já armada com isca natural e circle hook, pronta na mão para arremesso imediato.",
-    "causalMechanism": "Permite atacar alvos avistados no teaser ou na superfície em segundos, apresentando a isca natural antes que o predador perca interesse."
-  },
-  {
-    "id": "spread",
-    "term": "Spread (Padrão de Corrico)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Arranjo geométrico das 4 a 7 iscas distribuídas atrás da popa em diferentes ondas e distâncias.",
-    "causalMechanism": "Cada posição (Short/Long Corner, Short/Long Rigger, Shotgun) simula uma presa em posição distinta do cardume sem cruzar linhas nas manobras."
-  },
-  {
-    "id": "strike-drag",
-    "term": "Strike Drag (Posição Strike)",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Batente calibrado na alavanca da carretilha entre 25% e 33% da resistência da linha com bobina cheia.",
-    "causalMechanism": "Cria teto mecânico previsível que impede o pescador de travar demais o freio no calor da briga, preservando margem para o aumento exponencial de tensão quando a bobina esvazia."
-  },
-  {
-    "id": "teaser",
-    "term": "Teaser (Provocador)",
-    "category": "Oceânica & Cais",
-    "shortDef": "Isca ruidosa, espelho ou cadeia de lulas sem anzol puxada perto da popa.",
-    "causalMechanism": "Gera bolhas, vibração e brilho que acordam predadores profundos e os conduzem para a zona de ataque das linhas armadas."
-  },
-  {
-    "id": "wiring",
-    "term": "Wiring",
-    "category": "Oceânica & Cais",
-    "shortDef": "Condução final do peixe ao costado segurando o líder de cabo de aço ou monofilamento grosso.",
-    "causalMechanism": "Usa técnica de dobra (wrap) com luvas específicas para controlar a cabeça do marlin na hora do tagging ou remoção do anzol sem risco de amputação em arranque súbito."
-  },
-  {
-    "id": "blank",
-    "term": "Blank",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Haste estrutural nua da vara (fibra de carbono, vidro ou composto) sem passadores nem cabo.",
-    "causalMechanism": "Define simultaneamente a ação (ponto de dobra), a potência (força necessária para dobrar) e a sensibilidade tátil transmitida à mão."
-  },
-  {
-    "id": "cabeleira",
-    "term": "Cabeleira (Backlash)",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Emaranhado de linha dentro do carretel da carretilha durante o arremesso.",
-    "causalMechanism": "Ocorre quando o carretel continua girando por inércia mais rápido do que a isca puxa linha ao desacelerar no ar ou tocar a água sem frenagem do polegar."
-  },
-  {
-    "id": "arbor-slip",
-    "term": "Arbor Slip (Giro em Falso)",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Escorregamento de todo o bloco de linha multifilamento sobre o eixo liso da bobina.",
-    "causalMechanism": "O multifilamento liso não adere ao alumínio polido; sem uma cama de 10–15 voltas de monofilamento ou fita no eixo, o drag parece quebrado enquanto o peixe corre."
-  },
-  {
-    "id": "cpt-ipt",
-    "term": "CPT / IPT (Recolhimento Real)",
-    "category": "Mecânica & Tralha",
-    "shortDef": "Centímetros (ou polegadas) reais de linha recolhidos a cada volta completa da manivela.",
-    "causalMechanism": "Depende de π × diâmetro da bobina × relação de recolhimento (gear ratio): dois equipamentos 6.2:1 podem ter velocidades totalmente distintas se os carretéis tiverem diâmetros diferentes."
-  },
-  {
-    "id": "barotrauma",
-    "term": "Barotrauma",
-    "category": "Biologia & Lei",
-    "shortDef": "Expansão violenta dos gases da bexiga natatória ao subir rapidamente peixes de fundo (>15–20 m).",
-    "causalMechanism": "Pela Lei de Boyle, a queda de pressão expande o gás interno, projetando o estômago pela boca e impedindo o peixe de mergulhar; reverte-se com descompressor (SeaQualizer/Moro) devolvendo o peixe ao fundo."
-  },
-  {
-    "id": "shock-leader",
-    "term": "Shock Leader (Arranque)",
-    "category": "Água Doce & Costão",
-    "shortDef": "Segmento de linha grossa (~2× o tamanho da vara + 5 voltas na bobina) usado na pesca de praia.",
-    "causalMechanism": "Absorve o pico violento de aceleração de chumbadas de 100–200 g no arremesso longo, evitando que a linha principal fina (0,18–0,25 mm) arrebente e chicoteie."
-  },
-  {
-    "id": "skipping",
-    "term": "Skipping (Arremesso Quicado)",
-    "category": "Água Doce & Costão",
-    "shortDef": "Técnica de fazer uma isca soft quicar várias vezes na superfície da água como uma pedra chata.",
-    "causalMechanism": "Envia a isca horizontalmente sob galhadas baixas, raízes de mangue e flutuantes onde robalos e tucunarés emboscam protegidos de arremessos parabólicos."
-  },
-  {
-    "id": "zara-stick",
-    "term": "Zara (Walk the Dog) & Stick",
-    "category": "Água Doce & Costão",
-    "shortDef": "Trabalhos rítmicos de ponta de vara em iscas de superfície sem barbela.",
-    "causalMechanism": "Toques curtos com folga de linha fazem a Zara deslizar em zigue-zague contínuo na flor d'água e o Stick mergulhar e boiar como peixe agonizando."
-  },
-  {
-    "id": "piracema",
-    "term": "Piracema (Defeso Continental)",
-    "category": "Biologia & Lei",
-    "shortDef": "Migração reprodutiva anual de peixes de água doce rio acima durante a cheia (em geral 1º nov a 28 fev).",
-    "causalMechanism": "Durante o defeso é proibido pescar espécies nativas ou retê-las conforme portaria da bacia, protegendo as matrizes carregadas de ovas que garantem o estoque dos anos seguintes."
-  },
-  {
-    "id": "rebojo",
-    "term": "Rebojo",
-    "category": "Água Doce & Costão",
-    "shortDef": "Redemoinho súbito na superfície causado por um grande predador girando ou errando o bote na isca.",
-    "causalMechanism": "Indica presença ativa imediata: manter a isca em trabalho cadenciado ou lançar uma isca de fundo (jig/soft) no mesmo ponto costuma acionar o segundo ataque."
+    "shortDef": "Afloramento de águas profundas frias (14°C a 18°C em Cabo Frio e Arraial do Cabo) ricas em nitratos e fosfatos até a superfície.",
+    "causalMechanism": "O vento Nordeste contínuo empurra a camada superficial quente para o largo pelo transporte de Ekman; a massa fria abissal sobe para preencher o vazio, explodindo a cadeia alimentar na fronteira térmica entre a água verde fria e o azul quente."
   },
   {
     "id": "mare-sizigia",
     "term": "Maré de Sizígia vs. Quadratura",
     "category": "Biologia & Lei",
     "shortDef": "Marés de amplitude máxima (Luas Cheia e Nova) versus marés de amplitude suave (Quartos Crescente e Minguante).",
-    "causalMechanism": "A sizígia gera correntes fortes que turvam o estuário e drenam mangues; a quadratura entrega água mais limpa e correnteza moderada, favorecendo artificiais e jigs verticais."
-  },
-  {
-    "id": "cota-zero",
-    "term": "Cota Zero / Transporte Zero",
-    "category": "Biologia & Lei",
-    "shortDef": "Regime estadual ou federal que proíbe o transporte, armazenamento e abate de espécies nativas, restringindo ao pesque-e-solte.",
-    "causalMechanism": "Vigente em estados como MT (12 espécies até 2029), MS (Dourado proibido até março/2027), GO, TO e MG, transformando o peixe vivo em ativo econômico recorrente do turismo de pesca."
+    "causalMechanism": "A sizígia gera correntes fortes que turvam o estuário e drenam mangues na vazante; a quadratura entrega água mais limpa e correnteza moderada, favorecendo artificiais finesse e jigs verticais em parcéis profundos."
   },
   {
     "id": "termoclina",
     "term": "Termoclina",
     "category": "Biologia & Lei",
     "shortDef": "Camada intermediária estreita onde a temperatura da água cai bruscamente entre o epilímnio quente e o hipolímnio frio.",
-    "causalMechanism": "Abaixo da termoclina o oxigênio dissolvido frequentemente despenca em represas e lagos estratificados; os predadores concentram-se logo acima ou na borda dessa faixa térmica."
+    "causalMechanism": "Abaixo da termoclina o oxigênio dissolvido despenca em represas estratificadas; os predadores suspendem-se imediatamente acima desse teto invisível, visível no sonar quando se eleva a sensibilidade."
+  },
+  {
+    "id": "modulo-carbono",
+    "term": "Módulo de Carbono (24T, 30T, 40T vs. Mito IM12)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Medida real de rigidez elástica (toneladas por mm²) das fibras de grafite do blank, oposta a rótulos comerciais vazios como IM10 ou IM12.",
+    "causalMechanism": "A Hexcel encerrou sua escala aeronáutica em IM10; quanto maior o módulo real (40T), mais leve e sensível é a vara, porém mais quebradiça sob impacto lateral ou ângulo agudo comparado ao carbono 24T ou composto com fibra de vidro."
+  },
+  {
+    "id": "high-sticking",
+    "term": "High-Sticking",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Erro mecânico fatal de erguer a vara acima de 60°–65° sob carga pesada, sobretudo quando o peixe está próximo ao barco ou barranco.",
+    "causalMechanism": "Isola a reserva de força da base (butt) e concentra toda a compressão em poucos centímetros da ponteira oca de parede fina, provocando flambagem instantânea do tubo de carbono."
+  },
+  {
+    "id": "blank",
+    "term": "Blank e Espinha (Spine)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Haste estrutural cônica da vara enrolada em mandril, dotada de um eixo natural de maior rigidez chamado espinha.",
+    "causalMechanism": "Determina simultaneamente potência (carga em libras) e ação (onde dobra); passadores alinhados fora da espinha fazem a vara torcer lateralmente sob tração pesada."
+  },
+  {
+    "id": "efeito-bobina-vazia",
+    "term": "Efeito Bobina Vazia (F = τ / r)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Duplicação automática da tensão necessária para tirar linha quando o raio efetivo do carretel cai pela metade durante uma corrida longa.",
+    "causalMechanism": "Como o torque interno dos discos de freio (τ) permanece fixo, a força na linha (F = τ / r) dobra quando o diâmetro do carretel reduz 50%, exigindo aliviar a alavanca para não estourar a linha."
+  },
+  {
+    "id": "strike-drag",
+    "term": "Strike Drag (Posição Strike)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Batente mecânico calibrado na alavanca da carretilha entre 25% e 33% da resistência nominal da linha com bobina cheia.",
+    "causalMechanism": "Medido com balança de mola no cais, garante pressão suficiente para cravar o anzol e cansar o peixe sem atingir o limite de ruptura em arrancadas súbitas."
+  },
+  {
+    "id": "cpt-ipt",
+    "term": "CPT / IPT (Recolhimento por Volta)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Centímetros (CPT) ou polegadas (IPT) reais de linha recolhidos a cada giro completo de 360° da manivela.",
+    "causalMechanism": "Calculado por π × diâmetro atual da bobina × gear ratio: explica por que um molinete 6000 de relação 5.7:1 recolhe mais de 100 cm por volta enquanto uma carretilha fina 8.1:1 recolhe ~80 cm."
+  },
+  {
+    "id": "cabeleira",
+    "term": "Cabeleira (Backlash) e Inércia Rotacional",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Emaranhado explosivo de linha na carretilha causado quando a velocidade tangencial do carretel supera a velocidade linear da isca no ar.",
+    "causalMechanism": "Governada pelo momento de inércia do carretel cheio (I = ½ m r²): iscas leves desaceleram rápido no vento enquanto o carretel pesado segue girando sem controle de freio centrífugo/magnético ou polegar."
+  },
+  {
+    "id": "arbor-slip",
+    "term": "Arbor Slip (Giro em Falso)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Patinação de todo o bloco compacto de multifilamento sobre o eixo de alumínio anodizado do carretel.",
+    "causalMechanism": "Fibras de polietileno UHMWPE têm coeficiente de atrito baixíssimo contra metal liso; sem cama inicial de 10–15 voltas de monofilamento ou fita específica, o peixe leva linha sem acionar um único disco do drag."
+  },
+  {
+    "id": "escala-pe-gou",
+    "term": "Escala Japonesa PE (Gou)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Padrão técnico baseado no diâmetro real da linha multifilamento (fórmula d ≈ 0,165 × √PE em milímetros), independente do marketing de libras.",
+    "causalMechanism": "Evita comprar cordas grossas rotuladas com libragem subestimada: PE 1.0 mede ~0,165 mm, PE 2.0 mede ~0,235 mm e PE 4.0 mede ~0,330 mm, permitindo casar exatamente linha, vara e capacidade do carretel."
+  },
+  {
+    "id": "no-fg",
+    "term": "Nó FG (Sebile / Atrito Trançado)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Emenda cônica de atrito (efeito armadilha chinesa) entre multifilamento fino e líder de fluorocarbono, retendo 98% a 100% da força.",
+    "causalMechanism": "Como apenas o multifilamento envolve o líder reto sem dobrar o fluorocarbono rígido, o perfil fica mais fino que os passadores micro-guides e não tranca no arremesso."
+  },
+  {
+    "id": "pilha-galvanica",
+    "term": "Corrosão Galvânica em Luvas (Crimps)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Degradação eletroquímica acelerada quando metais de potenciais diferentes (ex.: luva de alumínio em cabo de aço inox) ficam imersos na água salgada.",
+    "causalMechanism": "A água do mar atua como eletrólito; o alumínio (ânodo) se dissolve silenciosamente e solta o empate no primeiro tranco. Regra de ouro: alumínio apenas em monofilamento/fluorocarbono; cobre niquelado/latão duplo em cabo de aço."
+  },
+  {
+    "id": "wind-on-leader",
+    "term": "Wind-On Leader",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Líder pesado inserido por dentro de uma luva oca de Dacron/Spectra conectada loop-to-loop à linha dupla.",
+    "causalMechanism": "Elimina giradores metálicos e nós volumosos, permitindo recolher o líder para dentro da carretilha pelos passadores até o peixe chegar ao alcance seguro do marinheiro na popa."
+  },
+  {
+    "id": "suspending",
+    "term": "Isca Suspending (Flutuabilidade Neutra)",
+    "category": "Água Doce & Costão",
+    "shortDef": "Plug de meia-água calibrado com esferas internas de tungstênio para igualar a densidade da água e parar imóvel na pausa.",
+    "causalMechanism": "Quando o pescador interrompe os toques (twitch), a isca não sobe nem afunda: permanece pairando na zona de ataque por 3 a 10 segundos, vencendo a letargia de robalos e tucunarés no frio."
+  },
+  {
+    "id": "zara-stick",
+    "term": "Zara (Walk the Dog) vs. Stick",
+    "category": "Água Doce & Costão",
+    "shortDef": "Iscas de superfície sem barbela: a Zara flutua horizontal e nada em 'Z'; o Stick flutua inclinado (45°–90°) simulando peixe ferido.",
+    "causalMechanism": "Na Zara, cada toque curto seguido de devolução de folga faz o nariz alternar esquerda-direita; no Stick, puxadas secas afundam a cabeça e pausas fazem a isca emergir trêmula."
+  },
+  {
+    "id": "texas-carolina-ned",
+    "term": "Montagens Soft: Texas, Carolina, Drop Shot e Ned Rig",
+    "category": "Água Doce & Costão",
+    "shortDef": "Sistemas de apresentação de iscas macias de silicone ou elastômero com anzol offset anti-enrosco ou jighead.",
+    "causalMechanism": "Texas (chumbo bala colado à isca) entra em galhadas densas; Carolina separa o chumbo por chicote deixando a isca flutuar livre; Drop Shot suspende a isca acima do lodo; Ned Rig mantém um pequeno bastão em pé no fundo para peixes manhosos."
+  },
+  {
+    "id": "shock-leader",
+    "term": "Shock Leader (Arranque de Praia)",
+    "category": "Água Doce & Costão",
+    "shortDef": "Ponteira grossa (~2× o comprimento da vara + 5 voltas no carretel) dimensionada em 10 lb de resistência para cada onça (28 g) de chumbo.",
+    "causalMechanism": "Para arremessar 140 g (5 oz) a mais de 120 m usa-se linha principal finíssima (PE 0.8–1.2) sem arrasto no ar e um arranque de 50 lb que suporta a aceleração explosiva sem chicotear."
+  },
+  {
+    "id": "canaleta-sangradouro",
+    "term": "Canaleta, Banco e Sangradouro (Praia)",
+    "category": "Água Doce & Costão",
+    "shortDef": "Tríade geomorfológica da zona de arrebentação lida pela cor da água e pela quebra das ondas.",
+    "causalMechanism": "Ondas quebram em espuma branca sobre o banco raso e silenciam sobre a canaleta funda e verde-escura; o sangradouro corta o banco levando comida para fora, onde pampos, betaras e robalos emboscam nas bordas."
+  },
+  {
+    "id": "cevadeira-anteninha",
+    "term": "Boia Cevadeira, Anteninha, Manhosinho e Dedo-Duro",
+    "category": "Água Doce & Costão",
+    "shortDef": "Sistema técnico brasileiro de pesqueiros para capturar grandes redondos (tambaquis e tambacus) na superfície e subsuperfície.",
+    "causalMechanism": "A cevadeira despeja ração formando uma nuvem competitiva; no chicote longo de 2 a 3 m vai uma boia minúscula indicadora (dedo-duro) seguida da anteninha (EVA flutuante) ou do manhosinho (anzol com EVA submerso a 15–40 cm para peixes que refugam na flor d'água)."
+  },
+  {
+    "id": "skipping",
+    "term": "Skipping (Arremesso Quicado)",
+    "category": "Água Doce & Costão",
+    "shortDef": "Arremesso lateral rasteiro que faz um camarão soft ou shad quicar sobre a água como uma pedra chata.",
+    "causalMechanism": "Projeta a isca metros adentro sob raízes fechadas de mangue, píeres baixos e galhadas onde arremessos parabólicos altos jamais alcançam a sombra do robalo."
+  },
+  {
+    "id": "rebojo",
+    "term": "Rebojo",
+    "category": "Água Doce & Costão",
+    "shortDef": "Vórtice de água deslocada na superfície quando um grande predador gira o caudal sob a isca sem concretizar a mordida.",
+    "causalMechanism": "Revela peixe ativo mas desconfiado: jamais recolha a isca em pânico; pause ou lance imediatamente uma isca de meia-água/jig de pena (follow-up bait) exatamente no olho do redemoinho."
+  },
+  {
+    "id": "spread",
+    "term": "Spread (Geometria da Esteira Oceânica)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Arranjo escalonado de 5 a 7 linhas + teasers atrás da popa (Short/Long Corner, Short/Long Rigger e Shotgun) entre 7 e 9 nós.",
+    "causalMechanism": "Posiciona cada isca na face limpa de ondas consecutivas da esteira, simulando um cardume em fuga coordenada e impedindo cruzamento de linhas nas curvas do barco."
+  },
+  {
+    "id": "bait-and-switch",
+    "term": "Bait-and-Switch",
+    "category": "Oceânica & Cais",
+    "shortDef": "Coreografia oceânica de atrair peixes de bico com teasers/dredges sem anzol e substituir no último instante por um pitch bait natural com circle hook.",
+    "causalMechanism": "Explora a frustração predatória do marlin que persegue o cardume falso; ao recolher o teaser e oferecer o ballyhoo solto em queda livre, o ataque é franco e a ferrada no canto da boca supera 85%."
+  },
+  {
+    "id": "drop-back",
+    "term": "Drop-Back e Sancocho",
+    "category": "Oceânica & Cais",
+    "shortDef": "Drop-back é liberar linha em freespool após a batida no pitch bait; sancocho é estragar a fisgada tensionando cedo demais.",
+    "causalMechanism": "O peixe de bico atordoa ou abocanha a presa de lado antes de virar para engolir; dar ferrada seca arranca o circle hook da boca, enquanto contar 3 a 6 segundos de queda livre seguido de avanço suave ao Strike trava no maxilar."
+  },
+  {
+    "id": "ballyhoo",
+    "term": "Ballyhoo (Agulhinha Preparada)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Isca natural padrão ouro do alto-mar (Hemiramphus), preparada com olhos removidos, espinha quebrada, fezes expelidas e chumbo de queixo.",
+    "causalMechanism": "Descongelada apenas em salmoura (água doce amolece a carne e solta escamas), nada reta com ondulação natural sem girar nem torcer o líder."
+  },
+  {
+    "id": "slow-pitch",
+    "term": "Slow Pitch Jigging",
+    "category": "Oceânica & Cais",
+    "shortDef": "Modalidade vertical japonesa em que varas finas parabólicas impulsionam jigs assimétricos (~3,3 g por metro de fundo) para planar na horizontal.",
+    "causalMechanism": "Em vez de fugir em disparada como no Speed Jigging, o jig gira de lado e cai tremulando em 'folha morta' exatamente na frente do predador de fundo, momento em que ocorrem 80% das mordidas."
+  },
+  {
+    "id": "affta-fly",
+    "term": "Sistema AFFTA e Relógio 10h–2h (Fly Fishing)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Padronização do peso em grains dos primeiros 30 pés (9,14 m) da linha de mosca (#1 a #14) e arco biomecânico de carregamento da vara.",
+    "causalMechanism": "No Fly a isca quase não tem massa: quem carrega a mola da vara é o peso da própria linha acelerada com paradas abruptas às 10h (frente) e 2h (trás), usando double haul para furar o vento costeiro e strip-set (puxão na linha, nunca erguendo a vara) para fisgar peixes grandes."
+  },
+  {
+    "id": "bfs-ultralight",
+    "term": "BFS (Bait Finesse System)",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Engenharia de carretilhas com carretéis ultraleves vazados (5 a 7 g) e micro-rolamentos capaz de arremessar iscas de 1,5 a 5 gramas.",
+    "causalMechanism": "Ao reduzir drasticamente a massa periférica do carretel e usar apenas 35 a 50 m de linha fina PE 0.6–0.8, o momento de inércia rotacional despenca, permitindo precisão cirúrgica com micro-iscas sem cabeleira."
+  },
+  {
+    "id": "acender",
+    "term": "Acender (Lit Up)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Explosão instantânea de cor azul-cobalto elétrico nas barras laterais e nadadeiras do marlin ou sailfish no ataque.",
+    "causalMechanism": "Descarga simpática de adrenalina sobre iridóforos e cromatóforos da pele: indica excitação máxima na esteira na ida e serve como termômetro vital de recuperação antes da soltura."
+  },
+  {
+    "id": "backing-down",
+    "term": "Backing Down (Dar Ré)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Manobra em que o comandante engata ré rápida na direção do marlin para recuperar linha na bobina.",
+    "causalMechanism": "Reduz o ângulo e a barriga hidrodinâmica de centenas de metros de linha na água, permitindo vencer peixes gigantes em classes leves IGFA sem estourar pelo efeito bobina vazia."
+  },
+  {
+    "id": "balseiro",
+    "term": "Balseiro (Weedline / FAD Natural)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Esteira flutuante de sargaço, bambus, troncos ou caixas reunida na linha de convergência de duas correntes oceânicas.",
+    "causalMechanism": "No deserto visual do mar aberto, qualquer sombra vira condomínio imediato de caranguejos, peixes-porco e manjubas, atraindo cardumes inteiros de Dourados-do-Mar, Wahoos e Atuns."
+  },
+  {
+    "id": "chum",
+    "term": "Chumming (Trilha de Ceva)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Lançamento ritmado de sardinha picada, óleo e sangue para formar uma esteira olfativa contínua na corrente.",
+    "causalMechanism": "Atuns-amarelos, cavalas e olhetes sobem nadando contra a correnteza dentro do rastro de óleo até engolirem o pedaço de sardinha com anzol fluorocarbono que deriva exatamente na mesma velocidade da ceva."
+  },
+  {
+    "id": "dredge",
+    "term": "Dredge e Teaser",
+    "category": "Oceânica & Cais",
+    "shortDef": "Chamarizes sem anzol rebocados perto da popa: o dredge afunda um cardume artificial em guarda-chuva; o teaser trabalha na superfície.",
+    "causalMechanism": "Criam volume visual e turbulência acústica muito superiores a uma isca isolada, levantando marlins que patrulham a 30–50 metros de profundidade até a flor d'água."
+  },
+  {
+    "id": "outrigger",
+    "term": "Outrigger (Tangão)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Hastes longas de alumínio ou fibra de carbono abertas nas laterais da lancha com clipes de desarme calibrados.",
+    "causalMechanism": "Espalham as linhas para fora da espuma das hélices, criam drop-back automático de 1 a 2 metros quando o clipe abre na batida e sustentam a adriça de boreste para as bandeiras de captura."
+  },
+  {
+    "id": "leadering",
+    "term": "Leadering e Official Release",
+    "category": "Oceânica & Cais",
+    "shortDef": "Toque controlado do marinheiro enluvado no líder (ou entrada do nó do líder na ponteira da vara) que oficializa a captura e soltura IGFA.",
+    "causalMechanism": "Dispensa embarcar ou esgotar peixes de bico até a morte: registrado em vídeo contínuo sem cortes identificando espécie, toque no líder e nado livre, garante pontuação máxima em torneios."
+  },
+  {
+    "id": "grander",
+    "term": "Grander e Slams IGFA",
+    "category": "Oceânica & Cais",
+    "shortDef": "Grander é um marlin/atum acima de 1.000 lb (453,6 kg); Grand Slam = 3 espécies de bico no dia; Super Grand Slam = 4 no dia; Royal Slam = as 9 na vida.",
+    "causalMechanism": "Vitória (ES) entrou para a história mundial com o Grander de 636 kg (1.402 lb) de Paulo Amorim em 1992, até hoje o maior Marlin-Azul do Atlântico já homologado pela IGFA."
+  },
+  {
+    "id": "circle-hook",
+    "term": "Circle Hook Inline (0°) vs. Offset (15°)",
+    "category": "Biologia & Lei",
+    "shortDef": "Anzol circular cuja ponta curva-se 90° para a haste no mesmo plano (0° inline) versus entortada lateralmente (offset).",
+    "causalMechanism": "O inline 0° desliza pela garganta sem prender em tecido mole e gira cravando no canto da mandíbula em 85% dos casos (apenas 2% de fisgada profunda); já o offset de 15° eleva o engolimento letal para 44%, igualando o anzol J."
+  },
+  {
+    "id": "barotrauma",
+    "term": "Barotrauma e Descompressor (Lei de Boyle)",
+    "category": "Biologia & Lei",
+    "shortDef": "Expansão gasosa interna (P1·V1 = P2·V2) ao içar peixes demersais de >15–20 m, tratada com descida imediata por dispositivo descompressor.",
+    "causalMechanism": "Subir de 30 m (4 atm) para a superfície (1 atm) quadruplica o volume da bexiga natatória; furar com agulha (venting) falha ou fere órgãos em mais de metade dos casos amadores, enquanto o descompressor (SeaQualizer/Moro BFDD) recomprime o peixe no fundo com >90% de sobrevivência."
+  },
+  {
+    "id": "regra-10-segundos",
+    "term": "Regra dos 10 Segundos de Exposição ao Ar",
+    "category": "Biologia & Lei",
+    "shortDef": "Limite fisiológico máximo fora d'água para fotografar e devolver um peixe após o combate sem colapso lamelar das brânquias.",
+    "causalMechanism": "Fora da água as lamelas branquiais grudam como folhas de papel molhadas, interrompendo a troca gasosa no exato pico de acidose lática pós-luta; acima de 30–60 s a mortalidade tardia explode nos dias seguintes."
+  },
+  {
+    "id": "piracema",
+    "term": "Piracema (Defeso Reprodutivo Continental)",
+    "category": "Biologia & Lei",
+    "shortDef": "Migração anual das espécies reofílicas rio acima nas cheias de verão (tipicamente 1º de novembro a 28 de fevereiro) sob proteção legal.",
+    "causalMechanism": "Dourados, pintados, piaparas e matrinxãs dependem do esforço natatório contra a corrente para maturar gônadas; pescar em corredeiras ou pés de barragem nesse período elimina milhares de recrutas de uma só vez."
+  },
+  {
+    "id": "cota-zero",
+    "term": "Cota Zero / Transporte Zero",
+    "category": "Biologia & Lei",
+    "shortDef": "Legislação estadual que veda transporte e abate de espécies nativas (permitindo apenas pesque-e-solte ou consumo restrito na barranca conforme lei local).",
+    "causalMechanism": "Em vigor em Goiás, Tocantins, Minas Gerais (espécies nobres), Mato Grosso do Sul (Dourado proibido até mar/2027 e cota estrita) e Mato Grosso (12 espécies protegidas até 2029), preservando matrizes troféu para o turismo esportivo."
+  },
+  {
+    "id": "portarias-mma-2026",
+    "term": "Portarias GM/MMA 1.666, 1.667 e 1.748/2026",
+    "category": "Biologia & Lei",
+    "shortDef": "Marco federal de 2026 que atualizou a Lista Nacional de Espécies Ameaçadas, proibindo captura de recifais/costeiros críticos e do Tambaqui selvagem.",
+    "causalMechanism": "Desde 27/10/2026 tornaram-se captura zero Mero (CR), Miragaia (CR), Peroá (EN), Pargo-Verdadeiro Lutjanus purpureus (EN), Badejo-Mira (EN), Garoupa-São-Tomé e Chernes poveiro/negro/amarelo; já a Portaria 1.748/2026 vedou a captura do Tambaqui selvagem (VU) na natureza a partir de 24/11/2026 (excetuando pesqueiros/aquicultura licenciados)."
+  },
+  {
+    "id": "vhf-mmsi",
+    "term": "Rádio VHF Marítimo (Canal 16, 70 DSC e 72)",
+    "category": "Oceânica & Cais",
+    "shortDef": "Sistema primário de radiocomunicação costeira e oceânica operando no Brasil na tabela Americana (Modo U) com registro MMSI na Anatel.",
+    "causalMechanism": "O Canal 16 (156,8 MHz) é sagrado para socorro (Mayday) e chamada; o Canal 70 dispara socorro digital automático com coordenadas GPS via botão Distress (MMSI de 9 dígitos); conversas de pesca migram para o Canal 72."
+  },
+  {
+    "id": "magsealed",
+    "term": "Vedação MagSealed e Protocolo Pós-Mar",
+    "category": "Mecânica & Tralha",
+    "shortDef": "Barreira de ferrofluido magnético nos molinetes modernos e sequência correta de dessalinização após água salgada.",
+    "causalMechanism": "Fecha-se o drag antes da névoa suave de água doce fria, seca-se à sombra e solta-se totalmente o drag para guardar; jamais se aplica WD-40 ou óleo comum, que dissolvem graxas marinhas e rompem a cortina magnética."
+  },
+  {
+    "id": "calca-branca",
+    "term": "Calça Branca e Etiqueta de Convés",
+    "category": "Oceânica & Cais",
+    "shortDef": "Gíria clássica dos iate clubes brasileiros para o convidado inexperiente que ignora regras de segurança, calçado e hierarquia a bordo.",
+    "causalMechanism": "Evita-se usando solado claro non-marking, protetor em creme passado no cais (nunca spray no barco), zero banana a bordo, ouvindo o comandante antes de mexer em varas e recolhendo imediatamente as demais linhas ao grito de 'Fish On!'."
   }
 ]

@@ -1,19 +1,22 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import { EditorialPlate } from '../EditorialPlate';
-import { PLATES, ROD_ACTIONS_DATA, ROD_HOTSPOTS } from '../../data/courseContent';
+import {
+  BEGINNER_KIT_PROFILES,
+  PLATES,
+  ROD_ACTIONS_DATA,
+  ROD_HOTSPOTS,
+} from '../../data/courseContent';
 import { assessRodStress, type RodActionId } from '../../lib/fishingMath';
-import { KnotTrainerLab } from './KnotTrainerLab';
 import { ReelCutawayLab } from './ReelCutawayLab';
 import { LabTabs } from './LabTabs';
 
-const CAP2_TABS = [
-  { id: 'rod-plate', label: '1. Varas' },
-  { id: 'reel-plate', label: '2. Carretilha' },
-  { id: 'blank-sim', label: '3. Simulador de Blank' },
-  { id: 'knots', label: '4. Nós Passo a Passo' },
-  { id: 'workshop', label: '5. Freio e PE' },
-  { id: 'layers', label: '6. Camadas e Linhas' },
+const CAP3_TABS = [
+  { id: 'rod-plate', label: '1. Varas e Blanks' },
+  { id: 'reel-plate', label: '2. Carretilha 2-Speed' },
+  { id: 'blank-sim', label: '3. Simulador High-Sticking' },
+  { id: 'workshop', label: '4. Freio, Bobina Vazia e CPT' },
+  { id: 'first-kit', label: '5. Meu 1º Kit Equilibrado' },
 ];
 
 export function RodAnatomyLab() {
@@ -22,6 +25,9 @@ export function RodAnatomyLab() {
   const [actionId, setActionId] = useState<RodActionId>('fast');
   const [angleDeg, setAngleDeg] = useState<number>(45);
   const [loadKg, setLoadKg] = useState<number>(4.5);
+  const [kitId, setKitId] = useState<string>(BEGINNER_KIT_PROFILES[0].id);
+  const selectedKit =
+    BEGINNER_KIT_PROFILES.find((k) => k.id === kitId) ?? BEGINNER_KIT_PROFILES[0];
 
   const selectedAction = useMemo(
     () => ROD_ACTIONS_DATA.find((a) => a.id === actionId) ?? ROD_ACTIONS_DATA[1],
@@ -73,7 +79,7 @@ export function RodAnatomyLab() {
 
   return (
     <div className="space-y-3.5">
-      <LabTabs tabs={CAP2_TABS} activeId={activeTab} onChange={setActiveTab} />
+      <LabTabs tabs={CAP3_TABS} activeId={activeTab} onChange={setActiveTab} />
 
       {activeTab === 'rod-plate' && (
         <EditorialPlate
@@ -268,9 +274,47 @@ export function RodAnatomyLab() {
         </section>
       )}
 
-      {activeTab === 'knots' && <KnotTrainerLab />}
       {activeTab === 'workshop' && <ReelCutawayLab section="workshop" />}
-      {activeTab === 'layers' && <ReelCutawayLab section="layers" />}
+
+      {activeTab === 'first-kit' && (
+        <section className="mooc-card p-4 sm:p-5 space-y-4">
+          <div className="border-b border-[#E8EAED] pb-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#188038]">
+              Consultoria Sem Marketing · Equilíbrio Real
+            </p>
+            <h3 className="text-lg sm:text-xl font-semibold text-[#1F1F1F] mt-1">
+              Monte Seu Conjunto Ideal Sem Cair no Mito do &ldquo;IM12 / 18 Rolamentos&rdquo;
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {BEGINNER_KIT_PROFILES.map((k) => (
+              <button
+                key={k.id}
+                type="button"
+                onClick={() => setKitId(k.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  kitId === k.id
+                    ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
+                    : 'bg-white text-[#3C4043] border-[#DADCE0] hover:border-[#1A73E8]'
+                }`}
+              >
+                {k.label}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#3C4043]">
+            <div className="p-4 rounded-xl bg-[#F8F9FA] border border-[#E8EAED] space-y-2">
+              <p><strong>Carretel:</strong> {selectedKit.reelType}</p>
+              <p><strong>Vara:</strong> {selectedKit.rodSpec}</p>
+              <p><strong>Linha & Líder:</strong> {selectedKit.lineSpec}</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#F8F9FA] border border-[#E8EAED] space-y-2">
+              <p><strong className="text-[#188038]">Por que funciona:</strong> {selectedKit.whyItWorks}</p>
+              <p><strong className="text-[#C5221F]">Armadilha de vitrine a evitar:</strong> {selectedKit.avoidTrap}</p>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

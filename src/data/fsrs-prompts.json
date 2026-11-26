@@ -1,194 +1,434 @@
 [
   {
-    "id": "cap01-recorde-marlin-azul",
+    "id": "cap01-extincao-vermelho",
     "module": "cap-01",
     "type": "retrieval",
-    "question": "Qual o peso do recorde mundial absoluto IGFA de Marlin-Azul, onde foi batido e qual pescador brasileiro o detém?",
-    "answer": "636 kg (1.402 lb 2 oz), capturado em Vitória (ES) por Paulo Amorim em 29 de fevereiro de 1992, recorde imbatível há mais de três décadas.",
-    "mnemonicCue": "Vitória-ES · 1992 · 636 kg · Paulo Amorim (Grander brasileiro)."
+    "question": "Como um predador enxerga uma isca vermelho-sangue a 18 metros de profundidade em água azul limpa e qual o mecanismo físico envolvido?",
+    "answer": "Enxerga uma silhueta cinza-chumbo ou preta. As ligações O-H da molécula de água absorvem fótons vermelhos cerca de 100 vezes mais rápido que fótons azuis, extinguindo o vermelho entre 4,5 e 6 metros.",
+    "mnemonicCue": "Vermelho morre a 5 m · Laranja/Amarelo 10-14 m · Verde 22 m · Azul/UV domina o fundo."
   },
   {
-    "id": "cap01-igfa-slams",
+    "id": "cap01-linha-lateral",
     "module": "cap-01",
     "type": "retrieval",
-    "question": "Qual a diferença operacional entre um IGFA Billfish Grand Slam, um Super Grand Slam e um Royal Slam?",
-    "answer": "Grand Slam = 3 espécies diferentes de peixes de bico no mesmo dia; Super Grand Slam = 4 espécies no mesmo dia; Royal Slam = capturar ao longo da vida todas as 9 espécies reconhecidas de peixes de bico (incl. Broadbill Swordfish).",
-    "mnemonicCue": "3 no dia (Grand) · 4 no dia (Super) · todas as 9 na vida (Royal)."
+    "question": "Como um Pintado, Dourado ou Robalo crava o bote certeiro em uma isca artificial dentro de água barrenta ou em noite sem lua?",
+    "answer": "Pela Linha Lateral: canais subcutâneos repletos de neuromastos ciliados detectam microgradientes de pressão hidrodinâmica e vibrações de baixa frequência geradas pela barbela, colher, hélice ou rattlin.",
+    "mnemonicCue": "Água suja = desligue o realismo visual, ligue deslocamento de água e chocalho grave."
   },
   {
-    "id": "cap01-owc-2026-sonar",
+    "id": "cap01-regra-q10",
+    "module": "cap-01",
+    "type": "calculation",
+    "question": "Pela Regra Metabólica Q10 dos peixes ectotérmicos, o que ocorre quando uma frente fria derruba a água da represa ou do mangue de 27°C para 18°C?",
+    "answer": "A taxa metabólica, a velocidade enzimática digestiva e a explosão muscular caem quase pela metade (robalos abaixo de 18°C entram em letargia severa). A tática obrigatória muda de superfície rápida para iscas suspending com pausas de 3 a 10 segundos.",
+    "mnemonicCue": "Queda de ~10°C = metade do metabolismo → desacelere e use pausa longa."
+  },
+  {
+    "id": "cap01-endotermia-regional",
     "module": "cap-01",
     "type": "retrieval",
-    "question": "Por que o Offshore World Championship (OWC 2026) alterou a pontuação para barcos com Omni Sonar 360°?",
-    "answer": "Porque sonares omnidirecionais retráteis (como o Furuno CSH8L/CSH10) dão vantagem desproporcional rastreando marlins a centenas de metros sob o casco; a pontuação maior agora premia solturas realizadas sem Omni Sonar.",
-    "mnemonicCue": "Equilíbrio esportivo: soltura sem Omni vale mais pontos no OWC."
+    "question": "Quais peixes oceânicos quebram a regra ectotérmica mantendo músculos, olhos e cérebro aquecidos abaixo da termoclina e como fazem isso?",
+    "answer": "Atuns (Thunnus), peixes de bico (especialmente Espadarte e Marlins no aquecimento craniano/ocular) e tubarões lamnídeos (Mako), graças ao trocador de calor contracorrente chamado rete mirabile.",
+    "mnemonicCue": "Rete mirabile = sangue quente nos olhos e músculos para caçar no gelo abissal."
   },
   {
-    "id": "cap02-bobina-vazia",
+    "id": "cap01-hermafroditismo-sequencial",
+    "module": "cap-01",
+    "type": "retrieval",
+    "question": "Qual a diferença reprodutiva exata entre o Robalo-Flecha e a Garoupa-Verdadeira e por que matar o maior peixe do dia destrói ambos os estoques?",
+    "answer": "O Robalo é protândrico (nasce macho e transforma-se em grande fêmea matriz acima de ~65-70 cm); a Garoupa é protogínica (nasce fêmea e vira grande macho dominante acima de ~73 cm). Abater gigantes elimina o sexo reprodutor mais escasso.",
+    "mnemonicCue": "Robalo M→F (matriz gigante) · Garoupa F→M (slot máximo 73 cm)."
+  },
+  {
+    "id": "cap01-fisoclisto-fisostomo",
+    "module": "cap-01",
+    "type": "retrieval",
+    "question": "Por que uma Garoupa ou Pargo trazido de 40 metros estufa o estômago pela boca (barotrauma), enquanto um Tarpon ou Pintado raramente sofre o mesmo colapso?",
+    "answer": "Garoupas e pargos são fisóclistos (bexiga natatória fechada, troca gasosa lenta pelo sangue); já tarpons e bagres são fisóstomos (possuem duto pneumático ligado ao esôfago que permite 'arrotar' bolhas de gás na subida).",
+    "mnemonicCue": "Fisóclisto = fechado (explode na subida, exige descompressor)."
+  },
+  {
+    "id": "cap02-costura-remanso",
+    "module": "cap-02",
+    "type": "visual-occlusion",
+    "question": "Em um rio encachoeirado, onde exatamente se posiciona o grande Dourado ou Tucunaré em relação a uma pedra submersa e à correnteza?",
+    "answer": "Exatamente na costura (current seam) entre o remanso calmo atrás/ao lado da pedra e o veio rápido principal: ele gasta energia mínima no abrigo e intercepta presas desorientadas trazidas pela corrente.",
+    "mnemonicCue": "Arremesse a montante da pedra e faça a isca cruzar a costura."
+  },
+  {
+    "id": "cap02-falacia-barometrica",
     "module": "cap-02",
     "type": "calculation",
-    "question": "Você calibra o Strike Drag em 15 lb (30% de uma linha 50 lb) com bobina cheia. Se um marlin esvazia metade do diâmetro da bobina (50%), qual a tensão real na linha sem mexer na alavanca?",
-    "answer": "Cerca de 30 lb (60% da classe) apenas pela redução do braço de alavanca, sem contar o arrasto hidrodinâmico de centenas de metros de linha na água. É obrigatório recuar a alavanca durante corridas longas.",
-    "mnemonicCue": "Raio cai pela metade → força de puxada dobra (T_eff = T_0 × 100 / %cheio)."
+    "question": "No Tribunal da Ciência, a quanto equivale em coluna d'água uma queda barométrica severa de 3 hPa (0,09 inHg) antes de uma frente fria?",
+    "answer": "Equivale a meros 3 centímetros de profundidade (0,003 atm). Como o peixe sobe e desce metros inteiros em segundos, ele não 'sente dor na bexiga pelo barômetro': o frenesi pré-frontal responde à queda brusca de luz (nuvens), vento oxigenando a margem e mudança térmica iminente.",
+    "mnemonicCue": "3 hPa = 3 cm de água. Mito derrubado: olhe luz, vento e temperatura."
   },
   {
-    "id": "cap02-high-sticking",
+    "id": "cap02-sizigia-quadratura",
     "module": "cap-02",
     "type": "retrieval",
-    "question": "Por que levantar uma vara de carbono extra-rápida acima de 65°–90° (high-sticking) perto do barco costuma fraturar o blank mesmo abaixo da libragem da linha?",
-    "answer": "Porque a carga deixa de se distribuir progressivamente até a base (butt) e concentra-se em poucos centímetros do tubo fino da ponteira, causando flambagem e colapso estrutural por compressão.",
-    "mnemonicCue": "Vara não é guindaste: 45° no combate, freio faz o trabalho."
+    "question": "Quando escolher Maré de Sizígia (Lua Cheia/Nova) versus Maré de Quadratura (Quarto Crescente/Minguante) na pesca costeira e estuarina?",
+    "answer": "Sizígia na vazante drena o manguezal e concentra robalos nas bocas de gamboa; já para Slow Pitch Jigging em parcéis fundos (50-120 m) ou estuários que sujam fácil, a Quadratura vence por entregar água limpa e deriva controlada.",
+    "mnemonicCue": "Sizígia = drena mangue · Quadratura = água limpa e jig na vertical."
   },
   {
-    "id": "cap02-fluorocarbono-optica",
+    "id": "cap02-ressurgencia-cabofrio",
     "module": "cap-02",
     "type": "retrieval",
-    "question": "Qual o mecanismo físico que torna o líder de fluorocarbono menos visível na água do que o monofilamento de nylon?",
-    "answer": "Seu índice de refração (1,42) é muito mais próximo ao da água (1,33) do que o do nylon (1,52), reduzindo o reflexo luminoso na interface; além disso, sua densidade (1,78 g/cm³) faz o líder afundar em vez de boiar.",
-    "mnemonicCue": "Água 1,33 · Fluoro 1,42 (afunda 1,78) · Nylon 1,52."
+    "question": "Como o vento Nordeste dispara a ressurgência em Cabo Frio (RJ) e onde o pescador oceânico deve concentrar suas linhas?",
+    "answer": "O vento NE empurra a camada superficial quente mar adentro (transporte de Ekman) e faz aflorar água profunda gelada (14°C-18°C) carregada de nutrientes. Pesque na fronteira térmica exata (quebra de cor e temperatura) entre a água verde rica em isca e o azul quente (>24°C) onde patrulham os marlins.",
+    "mnemonicCue": "Vento NE → água fria sobe → pesque na linha de choque térmico."
   },
   {
-    "id": "cap02-corrosao-galvanica",
+    "id": "cap02-aves-indicadoras",
+    "module": "cap-02",
+    "type": "visual-occlusion",
+    "question": "Qual o diagnóstico tático imediato ao avistar no binóculo ou Bird Mode: (1) Trinta-réis, (2) Atobás e (3) Fragatas?",
+    "answer": "Trinta-réis beliscam a flor d'água (~1 m) sobre manjubas miúdas; Atobás despencam como mísseis até 15-20 m indicando atuns/dourados empurrando cardume de baixo; Fragatas jamais pousam na água (penas sem óleo) e sombram predadores gigantes como marlins e dourados-macho.",
+    "mnemonicCue": "Trinta-réis 1 m · Atobá míssil 20 m · Fragata seca = troféu embaixo."
+  },
+  {
+    "id": "cap02-chirp-vhf",
     "module": "cap-02",
     "type": "retrieval",
-    "question": "Por que nunca se deve usar luvas (crimps) de cobre em cabo de aço inox no mar, nem de alumínio em fluorocarbono sem proteção?",
-    "answer": "Em água salgada (eletrólito), cobre + aço inox cria pilha galvânica que corrói o cabo por dentro; usa-se luva de alumínio para monofilamento grosso e luva de cobre/latão duplo (double-barrel) para fluorocarbono grosso ou cabo revestido, sempre deixando uma pequena margem nas pontas sem esmagar a borda.",
-    "mnemonicCue": "Água salgada = eletrólito. Metal errado = corrosão oculta."
+    "question": "Como combinar frequências CHIRP no sonar e quais são os 4 canais essenciais do rádio VHF marítimo no Brasil (Modo U)?",
+    "answer": "High CHIRP (130-250 kHz) dá nitidez cirúrgica até ~100 m; Low CHIRP (28-75 kHz) penetra 300-760 m no talude. No VHF Modo Americano (U): Canal 16 = socorro/chamada, Canal 70 = alerta digital DSC (MMSI), Canais 68/69 = clubes/marinas, Canal 72 = conversa barco-a-barco.",
+    "mnemonicCue": "High = definição rasa · Low = fundo abissal · VHF: 16 socorro, 70 DSC, 72 pesca."
   },
   {
-    "id": "cap02-arbor-slip",
-    "module": "cap-02",
-    "type": "retrieval",
-    "question": "O que causa o arbor slip (giro em falso do bloco de linha) em molinetes e carretilhas com multifilamento e como preveni-lo?",
-    "answer": "O multifilamento liso não gera atrito suficiente contra o eixo metálico liso; sob tensão forte, todo o rolo gira em falso simulando falha no drag. Previne-se fazendo uma cama de 10–15 voltas de monofilamento (ou fita adesiva própria) no eixo.",
-    "mnemonicCue": "Nunca multi puro direto no alumínio liso."
-  },
-  {
-    "id": "cap03-vhf-canais",
+    "id": "cap03-mito-im12",
     "module": "cap-03",
     "type": "retrieval",
-    "question": "Qual a função exclusiva do Canal 16 no VHF marítimo, qual canal é usado para barco-a-barco de pesca e em qual modo (U/I) deve operar no Brasil?",
-    "answer": "Canal 16 (156,8 MHz) é exclusivamente para socorro (Mayday), urgência (Pan-Pan), segurança (Sécurité) e chamada inicial; Canal 72 é barco-a-barco de pesca (68/69 clubes, 70 DSC); no Brasil opera-se em modo Americano (U) com licença Anatel e MMSI de 9 dígitos.",
-    "mnemonicCue": "16 emergência · 68/69 clube · 70 DSC · 72 barco-barco · Modo U."
+    "question": "Por que uma vara anunciada como 'Carbono IM12' é um alerta de marketing vazio e como avaliar tecnicamente o blank?",
+    "answer": "A fabricante aeroespacial Hexcel criou a escala IM6, IM7, IM8 e encerrou em IM10; 'IM12' não tem padrão industrial. Avalie pelo módulo real em toneladas: 24T (resiliente a impactos), 30T (equilíbrio ideal) e 40T (levíssimo e hipersensível, porém mais frágil a pancadas laterais).",
+    "mnemonicCue": "Hexcel parou no IM10. Leia 24T (tanque), 30T (coringa), 40T (bisturi)."
   },
   {
-    "id": "cap03-chirp-frequencias",
+    "id": "cap03-acao-vs-potencia",
     "module": "cap-03",
     "type": "retrieval",
-    "question": "Quando selecionar Low CHIRP (~28–75 kHz) em vez de High CHIRP (~130–250 kHz) no sonar do barco?",
-    "answer": "Low CHIRP tem ondas mais longas que perdem menos energia e penetram grandes profundidades (até ~760 m no Airmar B175L para o corte/talude); High CHIRP oferece máxima definição para separar cardumes de isca e arcos rasos perto da superfície.",
-    "mnemonicCue": "Frequência baixa = vai fundo (talude). Frequência alta = alta nitidez no raso."
+    "question": "Qual a diferença mecânica entre Potência (Power) e Ação (Action) em uma vara de pesca?",
+    "answer": "Potência (Light, Medium, Heavy, em libras) é quanta carga é necessária para dobrar o blank; Ação (Extra-Fast, Fast, Moderate, Slow) é ONDE o blank dobra primeiro e quão rápido retorna. Camarão soft pede Extra-Fast; crankbaits de garatéias triplas e Slow Pitch pedem Moderate/Slow.",
+    "mnemonicCue": "Potência = QUANTO peso aguenta · Ação = ONDE dobra."
   },
   {
-    "id": "cap04-spread-short-rigger",
-    "module": "cap-04",
-    "type": "visual-occlusion",
-    "question": "No spread clássico de 5 linhas, qual posição corre exatamente na fronteira entre a espuma branca da esteira e a água azul limpa?",
-    "answer": "Short Rigger (~20 a 35 m), suspensa pelo clipe interno do outrigger, historicamente uma das posições mais produtivas para peixes de bico e dourados que caçam pela borda visual.",
-    "mnemonicCue": "Short/Long Corner = espuma. Short Rigger = fronteira. Long Rigger = água limpa."
+    "id": "cap03-high-sticking",
+    "module": "cap-03",
+    "type": "retrieval",
+    "question": "Por que levantar uma vara de carbono acima de 65° (high-sticking) quando o peixe passa debaixo do barco estoura a ponteira instantaneamente?",
+    "answer": "Porque anula o trabalho da seção traseira grossa (butt) e concentra toda a carga compressiva num raio curtíssimo de parede fina na ponta, causando colapso por flambagem tubular mesmo com drag leve.",
+    "mnemonicCue": "Teto de segurança = 45° a 60°. Peixe mergulhou sob o casco? Abaixe a ponta na água."
   },
   {
-    "id": "cap04-sancocho-dropback",
+    "id": "cap03-bobina-vazia",
+    "module": "cap-03",
+    "type": "calculation",
+    "question": "Pela equação F = τ / r, se o seu Strike Drag está calibrado em 15 lb (30% de 50 lb) com bobina cheia e um marlin leva linha até metade do raio da bobina, qual a força real na linha?",
+    "answer": "30 lb (60% da resistência nominal), o dobro da calibragem inicial — sem contar o arrasto hidrodinâmico da barriga de linha na água! Em corridas longas acima de 200 m, recue a alavanca abaixo do Strike.",
+    "mnemonicCue": "Metade do raio no carretel = dobro da força de puxada na linha."
+  },
+  {
+    "id": "cap03-gear-ratio-cpt",
+    "module": "cap-03",
+    "type": "calculation",
+    "question": "Por que olhar apenas a relação de recolhimento (ex.: 7.1:1 vs 5.7:1) engana e quando usar marcha baixa (Low Gear) em carretilhas 2-Speed?",
+    "answer": "A velocidade real é o CPT (π × diâmetro da bobina × relação): um molinete 8000 5.7:1 recolhe mais de 105 cm por volta, superando uma carretilha rasa 8.1:1. Na 2-Speed, use High Gear para tirar folga e acione Low Gear (~1.3:1 a 1.7:1) como guincho de torque puro quando o atum entoca na vertical.",
+    "mnemonicCue": "Velocidade real = CPT · Peixe travou fundo = aperte o botão Low Gear."
+  },
+  {
+    "id": "cap03-mito-rolamentos",
+    "module": "cap-03",
+    "type": "retrieval",
+    "question": "Por que uma carretilha genérica anunciando '18+1 rolamentos' costuma travar no primeiro mês de água salobra enquanto uma japonesa de 5 rolamentos dura dez anos?",
+    "answer": "Quantidade sem vedação e tolerância metalúrgica apenas multiplica pontos de ferrugem. Quatro a seis rolamentos blindados anticorro-são (A-RB / CRBB / MagSealed) apoiados em chassi rígido de alumínio superam dezenas de esferas de aço carbono abertas.",
+    "mnemonicCue": "Chassi rígido + 5 rolamentos selados > 18 rolamentos abertos."
+  },
+  {
+    "id": "cap04-optica-densidade-linhas",
     "module": "cap-04",
     "type": "retrieval",
-    "question": "Como evitar o sancocho no bait-and-switch quando um marlin ataca o pitch bait armado com circle hook?",
-    "answer": "Abrir imediatamente para freespool (drop-back) deixando o peixe engolir e virar a cabeça; jamais dar fisgada seca. Apenas empurrar a alavanca suavemente até Strike para a linha esticar e deslizar o circle hook até o canto da boca.",
-    "mnemonicCue": "Drop-back livre → peixe vira → alavanca suave em Strike (zero ferrada)."
+    "question": "Compare índice de refração e densidade da Água, do Fluorocarbono (PVDF), do Nylon e do Multifilamento (PE) — e diga qual linha NUNCA usar pura em isca Zara de superfície.",
+    "answer": "Água: refração 1,33 / dens. 1,00. Fluorocarbono: refração 1,42 (quase invisível) / dens. 1,78 g/cm³ (afunda pesado!). Nylon: 1,52 / 1,14. Multi PE: opaco / 0,97 (flutua). Nunca use líder longo e grosso de fluorocarbono puro sem cuidado ou linha principal de fluoro em Zaras leves: ele afunda o nariz da isca e mata o nado em Z.",
+    "mnemonicCue": "Fluoro 1,42 some na água, mas 1,78 afunda como pedra."
   },
   {
-    "id": "cap04-absorcao-vermelho",
-    "module": "cap-04",
-    "type": "retrieval",
-    "question": "Como um peixe percebe uma isca vermelha viva a 20 metros de profundidade em água azul limpa e por quê?",
-    "answer": "Como silhueta cinza-escura ou preta: as ligações O–H da água absorvem fótons vermelhos ~100× mais rápido que azuis, extinguindo o vermelho já entre 4,5 e 6 metros de profundidade.",
-    "mnemonicCue": "Vermelho some a 5 m · Laranja/Amarelo 10–14 m · Verde 20–24 m · Só Azul >30 m."
-  },
-  {
-    "id": "cap04-falacia-barometrica",
+    "id": "cap04-escala-pe",
     "module": "cap-04",
     "type": "calculation",
-    "question": "A quanto equivale em coluna d'água uma queda barométrica severa de 0,09 inHg (~3 hPa) antes de uma tempestade?",
-    "answer": "Apenas ~3 centímetros de profundidade (0,003 atm), valor insignificante frente às dezenas de metros que um peixe sobe e desce em segundos. O que realmente altera a atividade são temperatura, luminosidade (nuvens e turbidez) e vento ou ressurgência.",
-    "mnemonicCue": "0,09 inHg = 3 cm de água. Barômetro não dói na bexiga natatória."
+    "question": "O que significa uma linha marcada como PE 2.0 na escala japonesa (Gou) e por que rótulos ocidentais em libras enganam no diâmetro?",
+    "answer": "PE mede a espessura física linear do fio (d ≈ 0,165 × √PE): PE 2.0 tem ~0,235 mm reais (suportando ~30-35 lb modernas em 8X). Marcas ocidentais costumam rotular uma linha grossa de 0,28 mm como '20 lb' para ela nunca estourar no teste, roubando arremesso e capacidade de bobina.",
+    "mnemonicCue": "PE 1.0 ≈ 0,165 mm · PE 2.0 ≈ 0,235 mm · PE 4.0 ≈ 0,330 mm."
   },
   {
-    "id": "cap04-aves-indicadoras",
+    "id": "cap04-no-fg-palomar",
     "module": "cap-04",
-    "type": "visual-occlusion",
-    "question": "Qual a diferença de leitura tática entre Trinta-réis, Atobás e Fragatas caçando em mar aberto?",
-    "answer": "Trinta-réis mergulham raso (~1 m) indicando isca na flor d'água; Atobás mergulham em picada profunda (até 20 m) revelando predadores empurrando cardumes de baixo; Fragatas não pousam na água (sem óleo nas penas) e acompanham dourados e marlins de alto.",
-    "mnemonicCue": "Trinta-réis = 1 m · Atobá = picada 20 m · Fragata = seca no alto (dourado/bico)."
+    "type": "retrieval",
+    "question": "Por que o Nó Clinch comum falha no multifilamento (~70-75%) e qual dupla de nós resolve 99% das pescarias modernas?",
+    "answer": "O multifilamento UHMWPE é escorregadio demais e desenrola sob carga no Clinch simples. Use Nó FG (98-100%, trançado fino que passa nos micro-passadores) ou Alberto (95%, rápido no barco) para unir multi ao líder, e Nó Palomar (98%) ou Nó Rapala/Loop (para dar liberdade ao nado de plugs) na ponta.",
+    "mnemonicCue": "Multi→Líder = FG (ou Alberto) · Líder→Snap/Anzol = Palomar · Plug direto = Nó Rapala."
   },
   {
-    "id": "cap04-slow-pitch-peso",
+    "id": "cap04-arbor-slip",
     "module": "cap-04",
-    "type": "calculation",
-    "question": "Pela regra prática do Slow Pitch Jigging, qual o peso inicial aproximado de jig para trabalhar um parcel a 90 metros (~295 pés) com corrente moderada?",
-    "answer": "Cerca de 300 g (regra de ~1 grama por pé de profundidade, ou ~3,3 g por metro, ajustando para cima se a deriva/corrente apertar para manter a linha próxima da vertical).",
-    "mnemonicCue": "Slow Pitch = 1 g por pé de fundo (~3,3 g/m)."
+    "type": "retrieval",
+    "question": "Durante a corrida de um Dourado, a bobina parece soltar linha livremente mesmo com a estrela do drag apertada. Qual o defeito oculto de abastecimento?",
+    "answer": "Arbor slip (giro em falso): o multifilamento foi amarrado direto no alumínio polido do eixo sem cama de atrito, fazendo o rolo inteiro patinar como um pneu careca no gelo. Previne-se com 10-15 voltas iniciais de monofilamento ou fita aderente no eixo.",
+    "mnemonicCue": "Base de nylon/fita no carretel é obrigatória antes do multifilamento."
   },
   {
-    "id": "cap05-teto-igfa-combinado",
-    "module": "cap-05",
-    "type": "calculation",
-    "question": "Em água salgada acima de 20 lb (ex.: classe 50 lb), se você monta um Wind-On Leader de 9,14 m (30 pés), qual o limite máximo legal para sua Linha Dupla (Bimini)?",
-    "answer": "No máximo 3,05 m (10 pés), pois embora cada segmento tenha teto individual de 9,14 m, a soma combinada (Dupla + Líder) nunca pode ultrapassar 12,19 m (40 pés).",
-    "mnemonicCue": "9,14 + 3,05 = 12,19 m. Nunca 9,14 + 9,14 (desclassificação automática)."
+    "id": "cap04-pilha-galvanica",
+    "module": "cap-04",
+    "type": "retrieval",
+    "question": "Por que crimpar cabo de aço inoxidável com luva (sleeve) de alumínio no mar é uma bomba-relógio eletroquímica?",
+    "answer": "Na água salgada (eletrólito), o contato entre aço inox (cátodo nobre) e alumínio (ânodo ativo) forma uma pilha galvânica que corrói o alumínio por dentro em poucas saídas. Regra: luva de alumínio SÓ em nylon/fluorocarbono; em cabo de aço use luva de cobre niquelado/latão duplo, nunca esmagando as bordas.",
+    "mnemonicCue": "Alumínio + Monofilamento · Cobre/Latão + Cabo de Aço."
   },
   {
-    "id": "cap05-soltura-oficial-igfa",
+    "id": "cap04-escala-anzois-4camadas",
+    "module": "cap-04",
+    "type": "retrieval",
+    "question": "Como funciona a numeração de anzóis (#14 → #1 → 1/0 → 12/0) e quais são as 4 camadas de abastecimento de uma carretilha oceânica?",
+    "answer": "Na escala sem barra (#14 até #1), quanto menor o número, MAIOR o anzol; ao cruzar a barra 'aught' (1/0 até 12/0+), quanto maior o número, MAIOR o anzol. Nas carretilhas oceânicas: 1) Backing Hollow Core, 2) Top Shot de nylon, 3) Linha Dupla (Bimini Twist) e 4) Wind-On Leader.",
+    "mnemonicCue": "#8 < #2 < 1/0 < 8/0 · Bobina offshore: Hollow → Top Shot → Bimini → Wind-On."
+  },
+  {
+    "id": "cap05-cadencia-superficie",
     "module": "cap-05",
     "type": "retrieval",
-    "question": "Quais são os 3 critérios que validam oficialmente uma soltura (release) de peixe de bico em torneios IGFA?",
-    "answer": "Ocorre assim que o marinheiro toca o líder (leadering), OU o nó/emenda entre linha principal e líder entra na ponteira da vara, OU o peixe é trazido ao costado com identificação inequívoca em vídeo contínuo.",
-    "mnemonicCue": "Toque no líder · Nó na ponteira · Vídeo contínuo provando espécie + soltura."
+    "question": "Qual o erro biomecânico nº 1 que impede um iniciante de fazer a Zara nadar em 'Walk the Dog' (zigue-zague) e quando o predador ataca o Popper?",
+    "answer": "Manter a linha esticada o tempo todo! Para a Zara virar de lado a lado, após cada toque curto de pulso com ponta baixa é obrigatório devolver ~5 cm de linha frouxa. Já no Popper, dê a puxada seca para estourar bolha e PARE 1 a 2 segundos: 90% dos botes acontecem com a isca parada na espuma.",
+    "mnemonicCue": "Zara exige devolver folga · Popper fisga na pausa pós-estouro."
   },
   {
-    "id": "cap05-hierarquia-bandeiras",
+    "id": "cap05-barbela-suspending",
     "module": "cap-05",
+    "type": "retrieval",
+    "question": "Como o ângulo e o tamanho da barbela (lip) governam um plug de meia-água e qual a diferença entre Floating, Sinking e Suspending?",
+    "answer": "Barbela curta e quase vertical (70°-80°) trabalha raso com ação errática (twitch/minnow); barbela longa e quase horizontal (10°-25°) faz o deep crankbait mergulhar a 4-7 m desviando de pedras. Floating sobe na pausa, Sinking afunda contando segundos (countdown) e Suspending congela imóvel na cara do peixe.",
+    "mnemonicCue": "Barbela em pé = raso · Barbela comprida/deitada = fundo · Suspending = pausa mortal."
+  },
+  {
+    "id": "cap05-soft-texas-ned",
+    "module": "cap-05",
+    "type": "retrieval",
+    "question": "Quando montar uma isca soft em Texas Rig, Drop Shot ou Ned Rig?",
+    "answer": "Texas Rig (chumbo bala + anzol offset com ponta embutida no silicone) para furar galhadas e aguapés sem enroscar; Drop Shot (chumbo na ponta de baixo e anzol 20-40 cm acima) para manter a isca limpa acima de lodo ou cracas; Ned Rig (cabeça cogumelo leve que deixa o bastão de elastômero em pé no fundo) para dias de pressão extrema.",
+    "mnemonicCue": "Texas = anti-enrosco · Drop Shot = suspenso sobre o fundo · Ned = finesse absoluto."
+  },
+  {
+    "id": "cap05-cor-agua-regra",
+    "module": "cap-05",
+    "type": "retrieval",
+    "question": "Qual a matriz tática de cores e acústica de iscas para (1) Água Cristalina sob sol, (2) Água Turva/Barrenta e (3) Noite/Profundidade?",
+    "answer": "1) Água limpa e sol: cores translúcidas/naturais (ayu, ghost minnow, verde-dorso) e iscas silenciosas (silent). 2) Água turva: alto contraste e fluorescência (chartreuse/limão, osso, firetiger) + chocalho grave (rattlin/hélice). 3) Noite ou fundo escuro: preto/roxo fechado (maior silhueta contra o céu) ou glow fosforescente.",
+    "mnemonicCue": "Limpa = translúcida/silent · Suja = limão/osso + barulho · Noite = silhueta preta."
+  },
+  {
+    "id": "cap05-isca-viva-iscagem",
+    "module": "cap-05",
+    "type": "retrieval",
+    "question": "Onde passar o anzol no camarão vivo para evitar matar o gânglio nervoso e onde iscar uma tuvira ou sardinha viva para correnteza vs. água parada?",
+    "answer": "No camarão vivo, passe transversalmente no chifre (rostro) logo ATRÁS da mancha escura cerebral (cérebro/órgãos na carapaça) ou no penúltimo anel da cauda para arremesso longo. Em peixe-isca vivo: pelas narinas/lábios na correnteza ou corrico lento (nada a favor do fluxo); pelo dorso antes da dorsal em água parada com boia.",
+    "mnemonicCue": "Camarão: desvie da mancha escura na cabeça! Peixe na corrente = lábio/narina."
+  },
+  {
+    "id": "cap05-ferrada-dourado-vs-tarpon",
+    "module": "cap-05",
+    "type": "retrieval",
+    "question": "Compare a mecânica durante o salto aéreo do Dourado de rio (Salminus brasiliensis) e do Tarpon costeiro (Megalops atlanticus): em qual deles se aplica o 'Bow to the King'?",
+    "answer": "No Tarpon gigante (>30-80 kg), aponta-se e avança-se a vara para o peixe no salto ('bow to the king') cedendo tensão para o peso brutal não estourar o líder quando ele cai sobre a linha. Já no Dourado de rio com isca artificial/garatéia na mandíbula óssea dura, afrouxar a linha no salto faz ele cuspir a isca na hora: mantenha tensão contínua abaixando a ponta da vara rente à água para forçá-lo para baixo!",
+    "mnemonicCue": "Tarpon = Bow to the King (cede no salto) · Dourado de rio = ponta baixa e linha SEMPRE tensa."
+  },
+  {
+    "id": "cap06-surfcasting-shock-leader",
+    "module": "cap-06",
+    "type": "calculation",
+    "question": "Na pesca de praia (surfcasting) com vara de 4,20 m arremessando chumbada pirâmide de 140 g (~5 oz), qual a libragem e o comprimento corretos do Shock Leader (arranque)?",
+    "answer": "Libragem mínima de 50 lb (regra de 10 lb de resistência para cada 1 onça / 28 g de chumbo) e comprimento de cerca de 9 a 10 metros (~2x o tamanho da vara deixando 5 a 6 voltas completas enroladas no carretel na hora do disparo, usando dedeira ou esparadrapo no indicador).",
+    "mnemonicCue": "10 lb por onça de chumbo + 5 voltas no carretel + dedeira obrigatória."
+  },
+  {
+    "id": "cap06-leitura-praia",
+    "module": "cap-06",
     "type": "visual-occlusion",
-    "question": "Qual a hierarquia correta de topo para base na adriça do tangão de boreste e como se indica um peixe liberado e marcado (tag)?",
-    "answer": "Ordem 1→7: Marlin-Azul (topo) → Marlin-Branco → Sailfish → Atuns → Wahoo → Dourado → Tubarão (base absoluta). Bandeira de ponta-cabeça = Liberado; ponta-cabeça com flâmula 'T' abaixo = Marcado e Liberado.",
-    "mnemonicCue": "Azul no topo, Tubarão na base; ponta-cabeça = C&R; +T = Tag."
+    "question": "Chegando a uma praia aberta, você vê uma faixa onde as ondas quebram em espuma branca contínua e, ao lado, um corredor verde-escuro sem espuma indo para fora. Onde lançar sua isca?",
+    "answer": "Nunca no meio da espuma rasa do banco, nem perdido no centro morto: lance exatamente nas BORDAS entre o banco de areia (onde a onda quebra e solta tatuíras/corruptos) e a canaleta funda/sangradouro verde-escuro, onde pampos, betaras e robalos estacionam esperando a comida varrida.",
+    "mnemonicCue": "Onda quebra = banco raso. Água escura lisa = canaleta/sangradouro. Pesque na borda!"
   },
   {
-    "id": "cap06-circle-offset",
+    "id": "cap06-pesqueiros-cevadeira",
     "module": "cap-06",
     "type": "retrieval",
-    "question": "O que acontece com a taxa de fisgada profunda (esôfago/guelra) ao trocar um Circle Hook Inline (0°) por um Circle Hook com Offset de 15°?",
-    "answer": "A fisgada profunda dispara de apenas ~2% para 44%, igualando a taxa letal do anzol J comum. A ponta precisa estar alinhada (inline 0°) para deslizar até o canto da boca (85% vs. 27% no J).",
-    "mnemonicCue": "Inline 0° = 85% boca / 2% fundo. Offset 15° = 44% fundo (= J)."
+    "question": "Nos pesqueiros brasileiros, quando os grandes Tambaquis sobem na ceva da boia cevadeira mas refugam a Anteninha na flor d'água gerando apenas rebojos, qual ajuste técnico destrava as capturas?",
+    "answer": "Trocar a Anteninha flutuante pelo sistema 'Manhosinho' ou 'Palminho' com boia indicadora minúscula ('Dedo-Duro'): um anzol Chinu/Wide Gap sem peso ou com miçanga/EVA que desce suavemente 15 a 40 cm abaixo da superfície exatamente onde os peixes velhos aspiram os grãos que afundam, usando chicote longo de fluorocarbono 0,40-0,47 mm.",
+    "mnemonicCue": "Refugou em cima = desça 20 cm no Manhosinho + Dedo-Duro."
   },
   {
-    "id": "cap06-cooke-barotrauma",
+    "id": "cap06-costao-seguranca",
     "module": "cap-06",
     "type": "retrieval",
-    "question": "Segundo Cooke et al. (2022) e estudos de barotrauma, por que descompressores (SeaQualizer/Moro BFDD) superam a punção com agulha (venting) e qual o efeito do lip-gripper vertical?",
-    "answer": "A punção erra o órgão em 50%–75% das tentativas amadoras, enquanto o descompressor reverte o gás pela pressão do fundo com sobrevivência próxima a 90–100%. Já pendurar peixes na vertical pelo lip-gripper causa lesão mandibular ou espinhal em 100% dos casos.",
-    "mnemonicCue": "Descompressor vence agulha · Apoio horizontal sempre · Amassar farpa reduz rasgo 6×."
+    "question": "Quais são as 3 regras inegociáveis de sobrevivência antes de descer para arremessar em um costão rochoso oceânico atrás de Anchovas e Xaréus?",
+    "answer": "1) Observar o mar do alto por pelo menos 10 a 15 minutos completos para medir onde bate a série máxima ('onda rainha'); 2) Jamais pisar na faixa preta/esverdeada de limo escorregadio nem usar chinelo (exige calçado de feltro/cravos e colete); 3) Nunca dar as costas para o mar nem descer o peixe na mão até a arrebentação.",
+    "mnemonicCue": "15 min de leitura · Zero pisar na pedra preta · Nunca dê as costas ao mar."
   },
   {
-    "id": "cap06-hermafroditismo-manejo",
+    "id": "cap06-piraiba-boto-peixara",
     "module": "cap-06",
     "type": "retrieval",
-    "question": "Como a biologia reprodutiva da Garoupa-Verdadeira difere da do Robalo-Flecha e como isso justifica janelas de captura (slot limits)?",
-    "answer": "A Garoupa é protogínica (nasce fêmea e vira grande macho dominante >73 cm); o Robalo é protândrico (nasce macho e vira grande fêmea matriz). Em ambos os casos, abater exemplares gigantes elimina o sexo mais raro e colapsa o recrutamento.",
-    "mnemonicCue": "Garoupa: F→M (slot 47–73 cm). Robalo: M→F (solte grandes matrizes)."
+    "question": "Na pesca de espera das grandes Piraíbas no Araguaia/Amazônia, como contornar o roubo de iscas pelos botos e o que revelou o monitoramento científico do Projeto PeixAra?",
+    "answer": "Solta-se a isca de peixe inteiro pesado a 150-250 metros da canoa apoitada usando linha grossa (80-100 lb) e chumbo deslizante nos poços fundos, afastando a isca do raio acústico imediato do motor que atrai os botos. O Projeto PeixAra documentou queda do comprimento médio das piraíbas de 156,6 cm para 128,4 cm onde houve abate, provando que soltar matrizes na água (sem nunca arrastá-las para a areia quente) é vital.",
+    "mnemonicCue": "Espera a 200 m com peixe inteiro · PeixAra: Piraíba grande jamais sobe na areia."
   },
   {
-    "id": "cap07-portarias-1666-2026",
+    "id": "cap06-robalo-mangue-frio",
+    "module": "cap-06",
+    "type": "retrieval",
+    "question": "Como diferenciar anatomicamente Robalo-Flecha de Robalo-Peva na mão e para onde migram quando a água esfria no inverno?",
+    "answer": "Na nadadeira anal: o Flecha tem 6 raios moles e o 2º espinho anal NÃO ultrapassa o 3º; o Peva tem 7 raios moles e um 2º espinho anal grosso e longo que passa do 3º quando rebatido. Abaixo de 18°C os robalos sobem para poços fundos internos dos rios (água doce/salobra mais estável) exigindo camarão artificial trabalhado bem lento colado ao fundo.",
+    "mnemonicCue": "Flecha = 6 raios moles · Peva = 7 raios + 2º espinho anal longo."
+  },
+  {
+    "id": "cap07-spread-5-linhas",
+    "module": "cap-07",
+    "type": "visual-occlusion",
+    "question": "Descreva as 5 posições clássicas do spread de corrico oceânico da mais próxima da popa até a mais distante e aponte a fronteira espuma/azul.",
+    "answer": "1) Short Corner (2ª onda, 15-20 m, espuma densa, Marlin-Azul); 2) Long Corner (3ª onda, 25-30 m); 3) Short Rigger (4ª onda, 25-35 m, clipe interno exatamente na FRONTEIRA entre espuma branca e azul limpo); 4) Long Rigger (5ª/6ª onda, 45-60 m, ballyhoo no azul limpo para Branco/Sailfish); 5) Shotgun (7ª onda+, 80-100 m ao centro para Atum e Wahoo).",
+    "mnemonicCue": "Short/Long Corner (espuma) → Short Rigger (fronteira) → Long Rigger (azul) → Shotgun (longe)."
+  },
+  {
+    "id": "cap07-bait-switch-sancocho",
     "module": "cap-07",
     "type": "retrieval",
-    "question": "Quais espécies costeiras/marinhas populares têm proibição total de captura e retenção sob as Portarias GM/MMA nº 1.666 e 1.667/2026 (em vigor desde 27/10/2026)?",
-    "answer": "Peroá (Balistes capriscus), Miragaia (Pogonias courbina), Mero (Epinephelus itajara), Badejo-mira, Pargo-verdadeiro, Chernes poveiro/negro/amarelo, Tambaqui selvagem e tubarões/raias ameaçados.",
-    "mnemonicCue": "Out/2026: Peroá e Miragaia viraram captura zero ao lado de Mero e Pargo."
+    "question": "Qual a sequência exata do Bait-and-Switch sem cometer 'sancocho' quando um Marlin-Azul acende atrás do teaser?",
+    "answer": "O marinheiro recolhe rápido o teaser sem anzol trazendo o marlin excitado ('lit up') até a esteira curta; o pescador apresenta o pitch bait (bonito/ballyhoo com circle hook inline 0°) na frente do bico e abre IMEDIATAMENTE para freespool (drop-back de 3 a 6 s). Quando a linha acelera mostrando que o peixe virou, avança-se a alavanca suavemente até Strike — ZERO ferrada de vara.",
+    "mnemonicCue": "Recolhe teaser → Pitch bait → Drop-back livre → Peixe vira → Alavanca suave ao Strike."
   },
   {
-    "id": "cap08-pos-mar-magsealed",
+    "id": "cap07-slow-pitch-regra",
+    "module": "cap-07",
+    "type": "calculation",
+    "question": "No Slow Pitch Jigging sobre um parcel a 90 metros de profundidade, qual o peso base do jig, como o blank trabalha e quando acontecem 80% dos ataques?",
+    "answer": "Cerca de 300 gramas pela regra de ~3,3 g por metro (~1 g por pé de fundo, subindo para 350-400 g se a corrente abrir o ângulo da linha além de 30°). Você não dá chicotadas: gira 1/2 ou 1/4 de manivela carregando o blank fino e devolve a ponta para o jig girar na horizontal e cair planando como folha morta — queda onde ocorrem 80% das batidas nos assist hooks.",
+    "mnemonicCue": "Slow Pitch = ~3,3 g/m · O blank arremessa o jig no fundo · 80% batem na queda."
+  },
+  {
+    "id": "cap07-fly-affta-stripset",
+    "module": "cap-07",
+    "type": "retrieval",
+    "question": "No Fly Fishing para Dourado ou Tarpon (#8 a #12), o que define a classe AFFTA da linha e por que erguer a vara na fisgada ('trout set') perde quase todos os troféus?",
+    "answer": "A norma AFFTA mede o peso em grains dos primeiros 30 pés (9,14 m) da linha de mosca — é essa massa que carrega a vara no arco 10h-2h com double haul. Na batida de peixes de boca óssea dura (Tarpon, Dourado, Tucunaré), erguer a vara amortece a força e arranca a mosca da cara do peixe; deve-se manter a ponta apontada para a mosca e cravar puxando a linha firme com a mão esquerda ('strip-set').",
+    "mnemonicCue": "No Fly tropical: ponta baixa para o peixe + puxão seco na linha (Strip-Set)!"
+  },
+  {
+    "id": "cap07-bfs-inercia",
+    "module": "cap-07",
+    "type": "calculation",
+    "question": "Por que uma carretilha convencional não consegue arremessar um micro-plug de 2,5 g sem cabeleira, enquanto uma carretilha BFS (Bait Finesse System) lança a 25 metros com precisão?",
+    "answer": "Pela física do momento de inércia rotacional (I = ½ m r²): carretéis comuns pesam 14-20 g cheios de linha, exigindo muita energia inicial para girar. O carretel BFS pesa apenas 5 a 7 g em duralumínio perfurado e leva só 40 m de PE 0.6, girando ao menor sopro da isca de 2 g com freio magnético autoajustável.",
+    "mnemonicCue": "Carretel de 6 g + apenas 40 m de PE fino = inércia mínima para micro-iscas."
+  },
+  {
+    "id": "cap07-wahoo-highspeed",
+    "module": "cap-07",
+    "type": "retrieval",
+    "question": "Como montar um conjunto de High-Speed Trolling (12 a 16 nós) para Wahoo sem que as iscas pulem fora d'água ou sejam decepadas?",
+    "answer": "Usa-se chumbada de corrico inline (trolling lead de 24 a 64 oz) ligada a um shock leader longo de nylon de 250-300 lb (amortecedor elástico vital porque o impacto a 15 nós somado à corrida de 75 km/h do Wahoo soma mais de 90 km/h relativos!) e empate final de cabo de aço inox 7x7 contra a mandíbula em lâmina cirúrgica.",
+    "mnemonicCue": "Wahoo 14 nós = Trolling Weight + Shock Leader elástico + Cabo de Aço."
+  },
+  {
+    "id": "cap08-circle-inline-vs-offset",
     "module": "cap-08",
     "type": "retrieval",
-    "question": "Qual a sequência correta das 5 etapas de lavagem pós-mar e por que WD-40 e óleo comum destroem carretilhas e molinetes modernos?",
-    "answer": "1) Fechar o drag; 2) Enxaguar com névoa suave (jamais jato forte ou balde); 3) Secar à sombra com microfibra; 4) Soltar totalmente o drag para guardar; 5) Lubrificar com critério. WD-40 dissolve a graxa das engrenagens e óleo comum destrói o fluido magnético de rolamentos Daiwa MagSealed.",
-    "mnemonicCue": "Fecha drag → névoa → sombra → solta drag → zero WD-40 / zero óleo em MagSealed."
+    "question": "Quais os números científicos exatos ao comparar Circle Hook Inline (0°), Circle Hook Offset (15°) e Anzol J comum com isca natural?",
+    "answer": "O Circle Inline (0°) crava no canto da boca em 85% das capturas com apenas ~2% de engolimento profundo; basta entortar a ponta em 15° (Offset) para o engolimento letal de esôfago/guelra saltar para 44% — exatamente a mesma taxa letal do Anzol J comum (44% fundo, apenas 27% boca).",
+    "mnemonicCue": "Só Inline 0° é Circle verdadeiro (2% fundo). Offset 15° mata igual ao J (44%)."
+  },
+  {
+    "id": "cap08-regra-10s-cooke",
+    "module": "cap-08",
+    "type": "retrieval",
+    "question": "Qual o tempo máximo seguro fora d'água na fotografia ('Regra dos Segundos'), o que acontece no Lip-Gripper vertical e quanto amassar a farpa reduz lesões (Cooke et al.)?",
+    "answer": "Mantenha a exposição ao ar abaixo de 10 segundos (mergulhe o peixe no puçá emborrachado enquanto prepara a câmera e levante apenas quando você mesmo prender a respiração!). Suspender peixes pesados verticalmente pelo lip-gripper causa trauma mandibular/espinhal em 100% dos testes; amassar a farpa derruba o dano tecidual de 39,1% para 6,5% (6x menos).",
+    "mnemonicCue": "Máximo 10s no ar · Apoio horizontal molhado · Sem farpa = 6x menos lesão."
+  },
+  {
+    "id": "cap08-barotrauma-descompressor",
+    "module": "cap-08",
+    "type": "retrieval",
+    "question": "Por que furar a barriga do peixe com agulha (venting) foi superado pelos descompressores (SeaQualizer / Moro BFDD) e como reanimar um grande pelágico?",
+    "answer": "Pescadores erram o ponto anatômico ou perfuram fígado/intestino em 50% a 75% das tentativas de punção, além de introduzir infecção; o descompressor prende na mandíbula, leva o peixe de volta a 15-30 m para recomprimir os gases pela Lei de Boyle e abre sozinho por pressão (~90-100% de sobrevivência). Na reanimação de superfície, mova o peixe SEMPRE para a frente (nunca em vaivém para trás, que afoga as lamelas).",
+    "mnemonicCue": "Descompressor > agulha · Reanime só para a frente (2-3 nós) até o peixe dar o golpe."
+  },
+  {
+    "id": "cap08-portarias-1666-pargo",
+    "module": "cap-08",
+    "type": "retrieval",
+    "question": "Sob as Portarias GM/MMA nº 1.666 e 1.667/2026 (em vigor desde 27/10/2026), qual a diferença legal crucial entre Pargo-Verdadeiro e Pargo-Rosa, e quais peixes costeiros famosos viraram captura zero?",
+    "answer": "O Pargo-Verdadeiro (Lutjanus purpureus, família Lutjanidae, vermelho-vivo do Norte/NE/plataforma) está PROIBIDO (EN); já o Pargo-Rosa do Sudeste/Sul (Pagrus pagrus, família Sparidae, rosado com pontinhos azuis) permanece PERMITido sob cota e tamanho mínimo. Também viraram captura zero nacional: Miragaia (CR), Mero (CR), Peroá (EN), Badejo-Mira (EN), Garoupa-São-Tomé e Chernes poveiro/negro/amarelo.",
+    "mnemonicCue": "Lutjanus purpureus = PROIBIDO (EN) · Pagrus pagrus = permitido · Peroá e Miragaia = ZERO."
+  },
+  {
+    "id": "cap08-tambaqui-1748-marlin-branco",
+    "module": "cap-08",
+    "type": "retrieval",
+    "question": "Qual o regime exato de 2026 para o Tambaqui (Portaria GM/MMA nº 1.748/2026) e por que o Marlin-Branco continua proibido para embarque mesmo fora do Anexo da Portaria 1.667/2026?",
+    "answer": "O Tambaqui selvagem (Colossoma macropomum) entrou como Vulnerável (VU), e a Portaria GM/MMA 1.748/2026 fixou transição de 120 dias culminando na proibição total de captura na natureza a partir de 24/11/2026 (liberado apenas em pesqueiros e pisciculturas licenciadas). Já o Marlin-Branco segue 100% Pesque-e-Solte (retenção e venda proibidas no Brasil) por força permanente da IN SEAP nº 12/2005.",
+    "mnemonicCue": "Tambaqui selvagem proibido em 24/11/2026 (pesqueiro liberado) · Marlin-Branco = IN SEAP 12/2005."
+  },
+  {
+    "id": "cap08-portaria-59c-recifais",
+    "module": "cap-08",
+    "type": "retrieval",
+    "question": "O que determina o Art. 2º, § 2º da Portaria Interministerial nº 59-C/2018 para a pesca AMADORA/ESPORTIVA de Sirigado (Badejo-Quadrado), Badejo-Amarelo e Caranha?",
+    "answer": "Na pesca amadora/esportiva essas espécies são restritas EXCLUSIVAMENTE ao Pesque-e-Solte (devolução obrigatória) durante o ano inteiro em águas brasileiras — além de terem proibição absoluta para todos os setores no defeso reprodutivo de 1º de agosto a 30 de setembro!",
+    "mnemonicCue": "Portaria 59-C/2018: Sirigado, Badejo-Amarelo e Caranha = C&R obrigatório o ano todo no amador!"
+  },
+  {
+    "id": "cap09-hierarquia-bandeiras-correta",
+    "module": "cap-09",
+    "type": "visual-occlusion",
+    "question": "Qual a ordem hierárquica oficial e exata de topo (1) para base (7) na adriça do tangão de boreste nos iate clubes brasileiros (ICRJ, ICES, YCI) e quando arriar as bandeiras?",
+    "answer": "De cima para baixo: #1 Marlin-Azul → #2 Marlin-Branco / Spearfish → #3 Sailfish (Agulhão-Vela) → #4 Dourado-do-Mar → #5 Wahoo (Cavala-Impigem) → #6 Atuns → #7 Tubarão (base absoluta). Bandeira de ponta-cabeça = Solto vivo (C&R); flâmula 'T' abaixo = Marcado com Tag. Todas as bandeiras devem ser arriadas até o meio-dia (12h) do dia seguinte!",
+    "mnemonicCue": "1 Azul · 2 Branco · 3 Sailfish · 4 Dourado · 5 Wahoo · 6 Atum · 7 Tubarão · Arriar até 12h."
+  },
+  {
+    "id": "cap09-igfa-teto-40pes",
+    "module": "cap-09",
+    "type": "calculation",
+    "question": "Para homologar recorde IGFA em água salgada acima de 20 lb (ex.: classe 50 lb), se o seu Wind-On Leader mede 9,14 m (30 pés), qual o tamanho máximo permitido para a Linha Dupla (Bimini)?",
+    "answer": "Máximo de 3,05 m (10 pés)! Embora Linha Dupla e Líder tenham teto individual de 9,14 m (30 pés) cada, o comprimento COMBINADO dos dois juntos jamais pode ultrapassar 12,19 m (40 pés). Nas classes até 20 lb, os tetos caem para 4,57 m individual e 6,10 m (20 pés) combinado.",
+    "mnemonicCue": ">20 lb: 30 ft individual, mas 40 ft (12,19 m) somados! Passou 1 cm = desclassificado."
+  },
+  {
+    "id": "cap09-recordes-mundiais-brasil",
+    "module": "cap-09",
+    "type": "retrieval",
+    "question": "Quais os dois recordes mundiais All-Tackle IGFA mais lendários conquistados no talude de Vitória (ES), com pesos e pescadores?",
+    "answer": "Marlin-Azul do Atlântico de 636,0 kg (1.402 lb 2 oz) por Paulo Amorim em 29/02/1992, e Marlin-Branco de 82,5 kg (181 lb 14 oz) por Evandro Coser em 08/12/1979 — ambos no famoso canal e talude capixaba.",
+    "mnemonicCue": "Vitória-ES capital mundial dos bicos: Paulo Amorim 636 kg (Azul) e Evandro Coser 82,5 kg (Branco)."
+  },
+  {
+    "id": "cap09-owc-omni-sonar",
+    "module": "cap-09",
+    "type": "retrieval",
+    "question": "Como funciona a regra IGFA contra 'assistência de terceiros' no combate e o que mudou nos grandes campeonatos (OWC) frente ao Omni Sonar 360°?",
+    "answer": "Desde a batida até o marinheiro tocar legitimamente o líder na popa, ninguém além do pescador pode tocar na vara, carretilha ou linha principal (nem para ajeitar cinto segurando o blank!). Nos torneios mundiais (OWC), criaram-se divisões ou bônus superiores de pontuação para barcos que competem com Omni Sonar desligado/ausente, preservando a leitura clássica de água e aves.",
+    "mnemonicCue": "Tocou na vara do amigo = desclassificado · Sem Omni Sonar = mais pontos no OWC."
+  },
+  {
+    "id": "cap09-etiqueta-conves",
+    "module": "cap-09",
+    "type": "retrieval",
+    "question": "Cite os 4 erros clássicos de 'Calça Branca' ao embarcar como convidado em uma lancha de iate clube e como agir ao ouvir 'Fish On!'.",
+    "answer": "Erros de Calça Branca: 1) Subir de sola preta que risca o gelcoat (use sola clara non-marking); 2) Passar protetor solar em spray no barco (deixa o convés ensaboado e mancha estofados); 3) Levar banana a bordo ou mexer no drag/eletrônicos sem aval do capitão; 4) Ficar assistindo parado no 'Fish On!' — quem não está com o peixe recolhe imediatamente as outras varas para limpar a praça de popa.",
+    "mnemonicCue": "Sola clara · Creme antes do cais · Zero banana · 'Fish On!' = limpe as outras linhas."
+  },
+  {
+    "id": "cap09-pos-mar-string-yank",
+    "module": "cap-09",
+    "type": "retrieval",
+    "question": "Qual o protocolo de 5 passos na lavagem pós-mar da tralha e quando NUNCA tentar a técnica do fio (string-yank) para retirar anzol da pele?",
+    "answer": "Lavagem: 1) Fechar todo o drag (veda discos); 2) Névoa suave de água doce fria (sem jato forte nem imersão); 3) Secar à sombra; 4) Zero WD-40 e zero óleo em rolamento MagSealed; 5) Abrir totalmente o drag (Free) para guardar. No acidente com anzol: jamais aplique string-yank no rosto, olhos, pescoço, vasos calibrosos, tendões ou articulações — imobilize e vá ao hospital.",
+    "mnemonicCue": "Fecha drag p/ lavar → Solta drag p/ guardar · Rosto/tendão = hospital imediato."
   }
 ]

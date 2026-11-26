@@ -16,10 +16,22 @@ test('resolveNobleFishStamp returns matching stamp and safely falls back to defa
   assert.equal(resolveNobleFishStamp(null).id, 'marlin-azul');
 });
 
-test('BIOME_INSIGNIAS maps all 7 course chapters with unique stamp codes', () => {
-  assert.equal(BIOME_INSIGNIAS.length, 7);
+test('BIOME_INSIGNIAS maps all 9 cumulative course chapters with unique stamp codes', () => {
+  assert.equal(BIOME_INSIGNIAS.length, 9);
   const codes = new Set(BIOME_INSIGNIAS.map((i) => i.stampCode));
-  assert.equal(codes.size, 7);
+  const chapters = BIOME_INSIGNIAS.map((i) => i.chapterId);
+  assert.equal(codes.size, 9);
+  assert.deepEqual(chapters, [
+    'cap-01',
+    'cap-02',
+    'cap-03',
+    'cap-04',
+    'cap-05',
+    'cap-06',
+    'cap-07',
+    'cap-08',
+    'cap-09',
+  ]);
 });
 
 test('evaluateCadenceTap classifies ideal, too fast, and too slow intervals accurately', () => {

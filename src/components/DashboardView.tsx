@@ -135,7 +135,7 @@ export function DashboardView({
     if (!ctx) return;
 
     const issuedAt = new Date(bestPassingExam.createdAtIso).toLocaleDateString('pt-BR');
-    const scoreLabel = `${bestPassingExam.score}/10 (${bestPassingExam.percentage}%)`;
+    const scoreLabel = `${bestPassingExam.score}/${bestPassingExam.total} (${bestPassingExam.percentage}%)`;
 
     const drawAndExport = (fishImg: HTMLImageElement | null) => {
       // Warm cotton watercolor paper ground
@@ -307,13 +307,13 @@ export function DashboardView({
       );
 
       ctx.fillStyle = '#174EA6';
-      ctx.font = '700 29px Inter, sans-serif';
-      ctx.fillText('Aprendendo a Pescar: Primeiros Passos na Pesca Esportiva', 700, 686);
+      ctx.font = '700 29px Georgia, serif';
+      ctx.fillText('A Arte da Pesca: Tratado das Águas · Aprendendo a Pescar', 700, 686);
 
       ctx.fillStyle = '#5F6368';
-      ctx.font = '400 18px Inter, sans-serif';
+      ctx.font = '400 18px sans-serif';
       ctx.fillText(
-        'Equipamentos, Nós, Leitura de Água, Técnicas, Pesque-e-Solte, Regras IGFA e Legislação',
+        'Ictiologia, Leitura de Água, Engenharia de Tralha, Táticas, Conservação, IGFA e Legislação 2026',
         700,
         726
       );
@@ -563,13 +563,13 @@ export function DashboardView({
                       carimbou todas as {COURSE_CHAPTERS.length} insígnias em aquarela do passaporte e concluiu a Prova Final de:
                     </p>
                     <p className="text-base sm:text-lg font-bold text-[#174EA6]">
-                      Aprendendo a Pescar: Primeiros Passos na Pesca Esportiva
+                      A Arte da Pesca: Tratado das Águas · Aprendendo a Pescar
                     </p>
                   </div>
 
-                  <div className="relative pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#5F6368]">
+                  <div className="relative pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#5F6368] tabular-nums">
                     <span>
-                      Prova Final: {bestPassingExam.score}/10 ({bestPassingExam.percentage}%)
+                      Prova Final: {bestPassingExam.score}/{bestPassingExam.total} ({bestPassingExam.percentage}%)
                     </span>
                     <span>
                       Emissão: {new Date(bestPassingExam.createdAtIso).toLocaleDateString('pt-BR')}
@@ -679,10 +679,10 @@ export function DashboardView({
                     ) : (
                       <Lock className="w-3.5 h-3.5 text-[#5F6368]" aria-hidden="true" />
                     )}
-                    <span>2. 7 Insígnias</span>
+                    <span>2. {summary.totalChapters} Insígnias</span>
                   </p>
-                  <p className="opacity-85">
-                    {summary.completedChapters} de {summary.totalChapters} concluídos no quiz.
+                  <p className="opacity-85 tabular-nums">
+                    {summary.completedChapters} de {summary.totalChapters} concluídos no quiz (mín. 3/4).
                   </p>
                 </div>
 
@@ -701,10 +701,10 @@ export function DashboardView({
                     )}
                     <span>3. Prova Final</span>
                   </p>
-                  <p className="opacity-85">
+                  <p className="opacity-85 tabular-nums">
                     {summary.finalExamPassed
-                      ? `Aprovado (${summary.bestFinalExamScore}/10).`
-                      : 'Atingir 7/10 ou mais no desafio geral.'}
+                      ? `Aprovado (${summary.bestFinalExamScore}/${summary.bestFinalExamTotal}).`
+                      : 'Atingir 12/15 (80%) ou mais no exame integrador.'}
                   </p>
                 </div>
               </div>
@@ -769,16 +769,16 @@ export function DashboardView({
                     {new Date(att.createdAtIso).toLocaleString('pt-BR')}
                   </span>
                   <span className="font-mono font-semibold text-[#1F1F1F] dark:text-[#EAECEF] tabular-nums">
-                    {att.score}/10 ({att.percentage}%)
+                    {att.score}/{att.total} ({att.percentage}%)
                   </span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                    className={`text-xs font-semibold ${
                       att.passed
-                        ? 'bg-[#E6F4EA] text-[#188038]'
-                        : 'bg-[#FCE8E6] text-[#C5221F]'
+                        ? 'text-[#188038] dark:text-[#7CD9A3]'
+                        : 'text-[#C5221F] dark:text-[#F28B82]'
                     }`}
                   >
-                    {att.passed ? 'Aprovado' : 'Abaixo de 70%'}
+                    {att.passed ? 'Aprovado (80%+)' : 'Abaixo de 80%'}
                   </span>
                 </div>
               ))}
@@ -788,7 +788,7 @@ export function DashboardView({
 
         <BackToHomeBar
           onBackHome={() => onNavigate('home')}
-          contextNote="Continue estudando os capítulos para completar suas 7 insígnias em aquarela."
+          contextNote={`Continue estudando os capítulos para completar suas ${summary.totalChapters} insígnias em aquarela.`}
         />
       </div>
     </div>
